@@ -55,10 +55,10 @@ class AdminSalesReportExcelModalTest extends TestCase
         // 3. Occupancy chart separate timeframe buttons are removed
         $response->assertDontSee('occupancy-trend-btn');
 
-        // 4. Export to Excel button triggers direct download without opening a customization modal
-        $response->assertSee('id="salesExportExcelBtn"', false);
+        // 4. Export button has been updated from Excel to PDF for Sales Reports
+        $response->assertSee('id="salesExportPdfBtn"', false);
         $response->assertDontSee('id="salesExportExcelModal"', false);
-        $response->assertSee('/admin/sales-report/export?', false);
+        $response->assertSee('/admin/sales-report/export-pdf?', false);
     }
 
     public function test_sales_report_api_supports_all_timeframes_and_connects_occupancy_chart(): void
@@ -134,7 +134,7 @@ class AdminSalesReportExcelModalTest extends TestCase
         // Verify fixed Vintage Brown & Beige palette is enforced (even if query params are passed)
         $stylesXml = $zip->getFromName('xl/styles.xml');
         $this->assertStringContainsString('443627', $stylesXml);
-        $this->assertStringContainsString('F5F7DF', $stylesXml);
+        $this->assertStringContainsString('FAF8F5', $stylesXml);
         $this->assertStringContainsString('6A4435', $stylesXml);
         $this->assertStringContainsString('EFEABB', $stylesXml);
         $this->assertStringNotContainsString('1E3A8A', $stylesXml);
@@ -143,7 +143,7 @@ class AdminSalesReportExcelModalTest extends TestCase
         // Verify chart XML contains Vintage Brown & Beige styling and valid chart tags
         $chart1Xml = $zip->getFromName('xl/charts/chart1.xml');
         $this->assertStringContainsString('Revenue Breakdown', $chart1Xml);
-        $this->assertStringContainsString('F5F7DF', $chart1Xml);
+        $this->assertStringContainsString('FAF8F5', $chart1Xml);
         $this->assertStringContainsString('443627', $chart1Xml);
 
         // Verify all generated XML parts are well-formed

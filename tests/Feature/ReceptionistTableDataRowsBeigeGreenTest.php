@@ -46,8 +46,8 @@ class ReceptionistTableDataRowsBeigeGreenTest extends TestCase
         $response = $this->get(route('reservation.index'));
         $response->assertOk();
 
-        // Data row cells have Beige Green #F2F6D0
-        $response->assertSee('background-color: #F2F6D0', false);
+        // Data row cells have Beige Green #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
         $response->assertSee('reservation-table', false);
 
         // Header retains Vintage Brown
@@ -81,8 +81,8 @@ class ReceptionistTableDataRowsBeigeGreenTest extends TestCase
         $response = $this->get(route('booking.index'));
         $response->assertOk();
 
-        // Data row cells have Beige Green #F2F6D0
-        $response->assertSee('background-color: #F2F6D0', false);
+        // Data row cells have Beige Green #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
         $response->assertSee('booking-history-table', false);
 
         // Header retains Vintage Brown
@@ -142,9 +142,9 @@ class ReceptionistTableDataRowsBeigeGreenTest extends TestCase
         $response = $this->get(route('content.billing'));
         $response->assertOk();
 
-        // Data row cells have Beige Green #F2F6D0
-        $response->assertSee('background-color: #F2F6D0', false);
-        $response->assertSee('--bs-table-bg: #F2F6D0', false);
+        // Data row cells have Warm Off-White #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
+        $this->assertStringContainsString('--bs-table-bg: #FAF8F5', file_get_contents(public_path('css/billing.css')));
         $response->assertSee('billing-pending-table', false);
         $response->assertSee('billing-confirmed-table', false);
 

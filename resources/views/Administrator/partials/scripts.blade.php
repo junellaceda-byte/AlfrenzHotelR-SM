@@ -177,7 +177,7 @@
             const legendRows = document.getElementById('stayTypeLegendRows');
 
             const stayTypeLabels = ['3 Hours', '6 Hours', '12 Hours', '24 Hours'];
-            const stayTypeColorArray = ['#30AFFF', '#10B981', '#F59E0B', '#6A4435'];
+            const stayTypeColorArray = ['#443627', '#6A4435', '#B86B52', '#C47D65'];
 
             function renderStayTypeLegend(categories, total, isExactDate, dateFormatted) {
                 if (!legendRows) return;
@@ -464,8 +464,8 @@
                         datasets: [{
                             label: 'Occupancy Rate (%)',
                             data: [0, 0, 0, 0, 0],
-                            borderColor: '#30AFFF',
-                            backgroundColor: 'rgba(48, 175, 255, 0.1)',
+                            borderColor: '#6A4435',
+                            backgroundColor: 'rgba(106, 68, 53, 0.12)',
                             borderWidth: 3,
                             tension: 0.3,
                             fill: true,
@@ -538,7 +538,7 @@
                     },
                     fill: {
                         type: "solid",
-                        colors: ["#30AFFF"]
+                        colors: ["#B86B52"]
                     },
                     stroke: {
                         dashArray: 4
@@ -559,13 +559,13 @@
                             {
                                 label: 'Base Room Rate',
                                 data: [0, 0, 0, 0, 0],
-                                backgroundColor: '#30AFFF',
+                                backgroundColor: '#6A4435',
                                 borderRadius: 4
                             },
                             {
                                 label: 'Extra Charges & Add-ons',
                                 data: [0, 0, 0, 0, 0],
-                                backgroundColor: '#FFCED8',
+                                backgroundColor: '#C47D65',
                                 borderRadius: 4
                             }
                         ]
@@ -779,7 +779,7 @@
                     const sharePercent = totalPurchases > 0 ? ((item.count / totalPurchases) * 100).toFixed(1) : '0.0';
 
                     return `
-                        <div class="p-2 p-sm-3 rounded" style="background-color: #F5F7DF; border: 1px solid rgba(115, 79, 70, 0.15);">
+                        <div class="p-2 p-sm-3 rounded" style="background-color: #FAF8F5; border: 1px solid rgba(115, 79, 70, 0.15);">
                             <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
                                 <div class="d-flex align-items-center gap-2 text-truncate">
                                     <span class="badge rounded-pill fw-bold" style="background-color: #734F46; color: #ffffff; min-width: 34px;">
@@ -971,13 +971,16 @@
                 const groupRect = salesFilterGroup.getBoundingClientRect();
                 const btnRect = activeBtn.getBoundingClientRect();
 
-                const leftPos = btnRect.left - groupRect.left;
+                const leftPos = btnRect.left - groupRect.left - salesFilterGroup.clientLeft + salesFilterGroup.scrollLeft;
+                const topPos = btnRect.top - groupRect.top - salesFilterGroup.clientTop + salesFilterGroup.scrollTop;
                 const width = btnRect.width;
+                const height = btnRect.height;
                 const filterKey = activeBtn.getAttribute('data-filter') || 'today';
                 const activeColor = salesFilterColors[filterKey] || '#443627';
 
-                salesFilterSlider.style.transform = `translateX(${leftPos}px)`;
+                salesFilterSlider.style.transform = `translate3d(${leftPos}px, ${topPos}px, 0)`;
                 salesFilterSlider.style.width = `${width}px`;
+                salesFilterSlider.style.height = `${height}px`;
                 salesFilterSlider.style.backgroundColor = activeColor;
 
                 if (!animate) {
@@ -1133,16 +1136,16 @@
             });
 
             // ==========================================
-            // Direct Excel Export (.xlsx) Matching Active Filters
+            // Direct PDF Export (.pdf) Matching Active Filters
             // ==========================================
-            const salesExportExcelBtn = document.getElementById('salesExportExcelBtn');
-            if (salesExportExcelBtn) {
-                salesExportExcelBtn.addEventListener('click', function () {
+            const salesExportPdfBtn = document.getElementById('salesExportPdfBtn') || document.getElementById('salesExportExcelBtn');
+            if (salesExportPdfBtn) {
+                salesExportPdfBtn.addEventListener('click', function () {
                     const yVal = yearSelect ? yearSelect.value : new Date().getFullYear();
                     const mVal = monthSelect ? monthSelect.value : (new Date().getMonth() + 1);
 
                     const params = new URLSearchParams();
-                    params.append('format', 'xlsx');
+                    params.append('format', 'pdf');
                     params.append('timeframe', activeSalesFilter || 'today');
                     if (yVal) params.append('year', yVal);
                     if (mVal) params.append('month', mVal);
@@ -1155,7 +1158,7 @@
                         params.append('date', todayStr);
                     }
 
-                    window.location.assign('/admin/sales-report/export?' + params.toString());
+                    window.location.assign('/admin/sales-report/export-pdf?' + params.toString());
                 });
             }
 
@@ -1216,10 +1219,10 @@
                 // const rBg = rowBgInput ? rowBgInput.value : '#F8F9FA';
                 // const sColor = summaryColorInput ? summaryColorInput.value : '#2E7D32';
                 const hBg = '#443627';
-                const hText = '#F5F7DF';
+                const hText = '#FAF8F5';
                 const bText = '#2C221A';
                 const accent = '#6A4435';
-                const rBg = '#F5F7DF';
+                const rBg = '#FAF8F5';
                 const sColor = '#443627';
 
                 const secHeader = document.getElementById('prevSectionHeader');
@@ -1249,7 +1252,7 @@
                 const prevTotalRow = document.getElementById('prevTotalRow');
                 if (prevTotalRow) {
                     prevTotalRow.style.borderTopColor = sColor;
-                    prevTotalRow.style.backgroundColor = '#EFEABB';
+                    prevTotalRow.style.backgroundColor = '#F4EFEA';
                 }
 
                 const prevTotalLabel = document.getElementById('prevTotalLabel');

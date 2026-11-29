@@ -6,11 +6,13 @@
     margin-bottom: 0;
 }
 .booking-history-table thead th {
-    vertical-align: middle;
+    text-align: center !important;
+    vertical-align: middle !important;
     white-space: nowrap;
 }
 .booking-history-table tbody td {
-    vertical-align: middle;
+    text-align: center !important;
+    vertical-align: middle !important;
     white-space: normal !important;
     word-break: break-word !important;
     overflow-wrap: anywhere !important;

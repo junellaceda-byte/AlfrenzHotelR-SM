@@ -7,61 +7,57 @@
         <div class="row g-2 h-100">
             <!-- Card 1: Today's Occupancy (Pink, Static, Flat) -->
             <div class="col-6">
-                <div class="card h-100 rounded p-2 p-sm-3 highlight-pink-flat">
-                    <div class="d-flex justify-content-between align-items-center h-100">
-                        <div class="overflow-hidden">
-                            <h4 class="text-dark mt-0 mb-1 mb-sm-2 fs-6 text-truncate">Today's Occupancy</h4>
-                            <div class="fs-4 fs-sm-3 fw-bold text-dark"><span id="admin-occupancy-count">{{ $occupancyToday }}</span> <small class="fs-6 fw-normal text-dark d-block d-sm-inline">of <span id="admin-total-rooms">{{ $totalRooms }}</span> rooms</small></div>
+                <div class="card h-100 rounded p-2 p-sm-3 highlight-pink-flat overview-kpi-card">
+                    <div class="d-flex justify-content-between align-items-center gap-1 gap-sm-2 h-100">
+                        <div class="overview-kpi-text">
+                            <h4 class="text-dark mt-0 mb-1 mb-sm-2 overview-kpi-title">Today's Occupancy</h4>
+                            <div class="fw-bold text-dark overview-kpi-value"><span id="admin-occupancy-count">{{ $occupancyToday }}</span> <small class="fw-normal text-dark d-block d-sm-inline overview-kpi-sub">of <span id="admin-total-rooms">{{ $totalRooms }}</span> rooms</small></div>
                         </div>
-                        <img src="{{ asset('images/occupancy.png') }}" alt="Occupancy" class="ms-2 flex-shrink-0"
-                            style="width: 55px; height: 55px; object-fit: contain;">
+                        <img src="{{ asset('images/occupancy.png') }}" alt="Occupancy" class="flex-shrink-0 overview-kpi-icon">
                     </div>
                 </div>
             </div>
 
             <!-- Card 2: Revenue Today (Pink, Static, Flat) -->
             <div class="col-6">
-                <div class="card h-100 rounded p-2 p-sm-3 highlight-pink-flat">
-                    <div class="d-flex justify-content-between align-items-center h-100">
-                        <div class="overflow-hidden">
-                            <h4 class="text-dark mt-0 mb-1 mb-sm-2 fs-6 text-truncate">Revenue Today</h4>
-                            <div class="fs-4 fs-sm-3 fw-bold text-dark" id="admin-revenue-today">
+                <div class="card h-100 rounded p-2 p-sm-3 highlight-pink-flat overview-kpi-card">
+                    <div class="d-flex justify-content-between align-items-center gap-1 gap-sm-2 h-100">
+                        <div class="overview-kpi-text">
+                            <h4 class="text-dark mt-0 mb-1 mb-sm-2 overview-kpi-title">Revenue Today</h4>
+                            <div class="fw-bold text-dark overview-kpi-value" id="admin-revenue-today">
                                 ₱{{ number_format($revenueToday, 2) }}</div>
                         </div>
-                        <img src="{{ asset('images/revenue.png') }}" alt="Revenue" class="ms-2 flex-shrink-0"
-                            style="width: 55px; height: 55px; object-fit: contain;">
+                        <img src="{{ asset('images/revenue.png') }}" alt="Revenue" class="flex-shrink-0 overview-kpi-icon">
                     </div>
                 </div>
             </div>
 
-            <!-- Card 3: Check-ins Today (Blue, 3D Button) -->
+            <!-- Card 3: Check-ins Today (Vintage Brown) -->
             <div class="col-6">
-                <div class="card h-100 rounded p-2 p-sm-3 highlight-blue-3d clickable" data-bs-toggle="modal"
-                    data-bs-target="#checkinsModal" role="button" style="background-color: #558eb1;">
-                    <div class="d-flex justify-content-between align-items-center h-100">
-                        <div class="overflow-hidden">
-                            <h4 class="text-white mt-0 mb-1 mb-sm-2 fs-6 text-truncate">Check-ins Today</h4>
-                            <div class="fs-4 fs-sm-3 fw-bold text-white" id="admin-checkins-today">{{ $checkInsToday }}
+                <div class="card h-100 rounded p-2 p-sm-3 highlight-blue-3d clickable overview-kpi-card" data-bs-toggle="modal"
+                    data-bs-target="#checkinsModal" role="button" style="background-color: #6A4435; border: 1px solid #C47D65;">
+                    <div class="d-flex justify-content-between align-items-center gap-1 gap-sm-2 h-100">
+                        <div class="overview-kpi-text">
+                            <h4 class="text-white mt-0 mb-1 mb-sm-2 overview-kpi-title">Check-ins Today</h4>
+                            <div class="fw-bold text-white overview-kpi-value" id="admin-checkins-today">{{ $checkInsToday }}
                             </div>
                         </div>
-                        <img src="{{ asset('images/check-in.png') }}" alt="Check-ins" class="ms-2 flex-shrink-0"
-                            style="width: 55px; height: 55px; object-fit: contain;">
+                        <img src="{{ asset('images/check-in.png') }}" alt="Check-ins" class="flex-shrink-0 overview-kpi-icon">
                     </div>
                 </div>
             </div>
 
-            <!-- Card 4: Check-outs Today (Blue, 3D Button) -->
+            <!-- Card 4: Check-outs Today (Vintage Brown) -->
             <div class="col-6">
-                <div class="card h-100 rounded p-2 p-sm-3 highlight-blue-3d clickable" data-bs-toggle="modal"
-                    data-bs-target="#checkoutsModal" role="button" style="background-color: #558eb1;">
-                    <div class="d-flex justify-content-between align-items-center h-100">
-                        <div class="overflow-hidden">
-                            <h4 class="text-white mt-0 mb-1 mb-sm-2 fs-6 text-truncate">Check-outs Today</h4>
-                            <div class="fs-4 fs-sm-3 fw-bold text-white" id="admin-checkouts-today">
+                <div class="card h-100 rounded p-2 p-sm-3 highlight-blue-3d clickable overview-kpi-card" data-bs-toggle="modal"
+                    data-bs-target="#checkoutsModal" role="button" style="background-color: #6A4435; border: 1px solid #C47D65;">
+                    <div class="d-flex justify-content-between align-items-center gap-1 gap-sm-2 h-100">
+                        <div class="overview-kpi-text">
+                            <h4 class="text-white mt-0 mb-1 mb-sm-2 overview-kpi-title">Check-outs Today</h4>
+                            <div class="fw-bold text-white overview-kpi-value" id="admin-checkouts-today">
                                 {{ $checkOutsToday }}</div>
                         </div>
-                        <img src="{{ asset('images/check-out.png') }}" alt="Check-outs" class="ms-2 flex-shrink-0"
-                            style="width: 55px; height: 55px; object-fit: contain;">
+                        <img src="{{ asset('images/check-out.png') }}" alt="Check-outs" class="flex-shrink-0 overview-kpi-icon">
                     </div>
                 </div>
             </div>
@@ -70,17 +66,17 @@
 
     <!-- Right Side: Notifications Box -->
     <div class="col-12 col-lg-4">
-        <div class="card h-100 border rounded d-flex flex-column overflow-hidden">
+        <div class="card h-100 border rounded d-flex flex-column overflow-hidden admin-notifications-card" style="border-radius: var(--radius-card, 12px) !important;">
             <!-- Box Header -->
-            <div class="card-header border-0 d-flex justify-content-between align-items-start p-2 p-sm-3" style="background-color: #6A4435; color: #ffffff;">
+            <div class="card-header border-0 d-flex flex-wrap justify-content-between align-items-start gap-1 p-2 p-sm-3 admin-notifications-header" style="background-color: #6A4435; color: #ffffff; border-top-left-radius: inherit !important; border-top-right-radius: inherit !important;">
                 <h5 class="fw-bold m-0 fs-6 text-white">NOTIFICATIONS</h5>
-                <small class="text-white-50 text-end fw-bold" style="font-size: 0.7rem; max-width: 60%; line-height: 1.2;">
+                <small class="text-white-50 text-start text-sm-end fw-bold" style="font-size: 0.7rem; line-height: 1.2;">
                     (30 minute alert due of guests check-out time)
                 </small>
             </div>
 
             <!-- Box Body (Scrollable if notifications overflow) -->
-            <div class="card-body flex-grow-1 overflow-auto p-3" style="background-color: #F5F7DF; min-height: 150px; max-height: 300px;">
+            <div class="card-body flex-grow-1 overflow-auto p-3" style="background-color: #FAF8F5; min-height: 150px; max-height: 300px;">
                 <!-- Populated dynamically via /api/admin/notifications -->
                 <div id="admin-notification-list">
                     <div class="text-center text-muted mt-4">
@@ -90,8 +86,8 @@
             </div>
 
             <!-- Box Footer -->
-            <div class="card-footer border-0 text-end p-2 px-3" style="background-color: #6A4435;">
-                <a href="#" class="text-decoration-none fw-bold" style="color: #F5F7DF; font-size: 0.85rem;"
+            <div class="card-footer border-0 text-end p-2 px-3 admin-notifications-footer" style="background-color: #6A4435; border-bottom-left-radius: inherit !important; border-bottom-right-radius: inherit !important;">
+                <a href="#" class="text-decoration-none fw-bold" style="color: #FAF8F5; font-size: 0.85rem;"
                     data-bs-toggle="modal" data-bs-target="#adminNotificationsModal">
                     SEE MORE &raquo;
                 </a>
@@ -108,7 +104,7 @@
         <!-- Added h-100 so both cards stretch to equal height -->
         <div class="card border rounded p-3 p-sm-4 h-100" style="background-color: #cbd09b;">
 
-            <div class="d-flex flex-row justify-content-between align-items-center mb-4 gap-3">
+            <div class="d-flex flex-row flex-wrap justify-content-between align-items-center mb-3 mb-sm-4 gap-2">
                 <h5 class="fw-bold m-0" style="color: #443627;">Revenue Statistics</h5>
 
                 <!-- Responsive Dropdown Filter -->
@@ -121,7 +117,7 @@
                 </select>
             </div>
 
-            <div style="position: relative; height: 350px; width: 100%;">
+            <div class="overview-revenue-chart-wrap" style="position: relative; height: 350px; width: 100%;">
                 <canvas id="revenueChart"></canvas>
             </div>
         </div>

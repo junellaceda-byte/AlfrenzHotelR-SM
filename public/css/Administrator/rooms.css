@@ -43,12 +43,34 @@
     box-sizing: border-box !important;
 }
 
+/* Single-line KPI Card Text & Proportional Icon Sizing */
+.rooms-kpi-card {
+    gap: 0.45rem;
+}
+
+.rooms-kpi-text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.rooms-kpi-card .kpi-card-title {
+    white-space: nowrap !important;
+    font-size: clamp(0.66rem, 0.85vw, 0.85rem);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.rooms-kpi-card .kpi-card-number {
+    white-space: nowrap !important;
+    line-height: 1.1;
+}
+
 /* Perfect Circular UI Elements in Room Management across all screens */
 .kpi-card .kpi-icon-box {
-    width: clamp(2.5rem, 3.2vw, 3.5rem) !important;
-    height: clamp(2.5rem, 3.2vw, 3.5rem) !important;
-    min-width: clamp(2.5rem, 3.2vw, 3.5rem) !important;
-    min-height: clamp(2.5rem, 3.2vw, 3.5rem) !important;
+    width: clamp(2.25rem, 3vw, 3.25rem) !important;
+    height: clamp(2.25rem, 3vw, 3.25rem) !important;
+    min-width: clamp(2.25rem, 3vw, 3.25rem) !important;
+    min-height: clamp(2.25rem, 3vw, 3.25rem) !important;
     aspect-ratio: 1 / 1 !important;
     border-radius: 50% !important;
     flex-shrink: 0 !important;
@@ -254,30 +276,43 @@
 }
 
 @media (max-width: 575.98px) {
-    .kpi-card-title {
-        font-size: 0.72rem !important;
-        letter-spacing: 0.02em;
+    .rooms-kpi-card {
+        padding: 0.5rem 0.55rem !important;
+        gap: 0.25rem;
     }
 
-    .kpi-card-number {
-        font-size: 1.25rem !important;
+    .rooms-kpi-card .kpi-card-title {
+        font-size: clamp(0.49rem, 2.2vw, 0.7rem) !important;
+        letter-spacing: 0 !important;
+        line-height: 1.15;
+        white-space: nowrap !important;
     }
 
-    .kpi-card .kpi-icon-box {
-        width: 36px !important;
-        height: 36px !important;
-        min-width: 36px !important;
-        min-height: 36px !important;
-        max-width: 36px !important;
-        max-height: 36px !important;
+    .rooms-kpi-card .kpi-card-number {
+        font-size: clamp(1rem, 4vw, 1.25rem) !important;
+        white-space: nowrap !important;
+    }
+
+    .rooms-kpi-card .kpi-icon-box {
+        width: clamp(24px, 6.8vw, 34px) !important;
+        height: clamp(24px, 6.8vw, 34px) !important;
+        min-width: clamp(24px, 6.8vw, 34px) !important;
+        min-height: clamp(24px, 6.8vw, 34px) !important;
+        max-width: clamp(24px, 6.8vw, 34px) !important;
+        max-height: clamp(24px, 6.8vw, 34px) !important;
         aspect-ratio: 1 / 1 !important;
         border-radius: 50% !important;
         flex-shrink: 0 !important;
     }
 
-    .kpi-card .kpi-icon-box img {
-        width: 18px !important;
-        height: 18px !important;
+    .rooms-kpi-card .kpi-icon-box img {
+        width: clamp(13px, 3.6vw, 18px) !important;
+        height: clamp(13px, 3.6vw, 18px) !important;
+    }
+
+    .room-card-body .text-muted.small {
+        font-size: 0.68rem !important;
+        line-height: 1.25;
     }
 }
 

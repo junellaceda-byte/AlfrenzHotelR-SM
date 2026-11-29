@@ -80,7 +80,6 @@
         document.addEventListener('DOMContentLoaded', function() {
             // 1. Room Status Filter Buttons (ALL, AVAILABLE, OCCUPIED, UNDER MAINTENANCE)
             const filterButtons = document.querySelectorAll('.filter-btn-group .btn-filter');
-            const roomCards = document.querySelectorAll('#hotelRoomGrid .hotel-room-card');
 
             filterButtons.forEach(function(btn) {
                 btn.addEventListener('click', function() {
@@ -89,7 +88,7 @@
 
                     const selectedFilter = this.getAttribute('data-filter');
 
-                    roomCards.forEach(function(card) {
+                    document.querySelectorAll('#hotelRoomGrid .hotel-room-card').forEach(function(card) {
                         const cardStatus = card.getAttribute('data-status');
                         if (selectedFilter === 'all') {
                             card.style.display = 'flex';
@@ -858,6 +857,13 @@
             onModeChange();
         });
 
+        /* ─── Real-time room sync while Booking Process modal is open ─── */
+        window.addEventListener('hotel:rooms-updated', function () {
+            if (modalEl.classList.contains('show') && checkIn.value && checkOut.value) {
+                loadRooms();
+            }
+        });
+
         /* ─── Modal hidden: reset form ─── */
         modalEl.addEventListener('hidden.bs.modal', function () {
             form.reset();
@@ -1119,6 +1125,13 @@
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Block room';
             });
+
+            // Refresh available rooms if Admin adds/removes rooms while Block Room modal is open
+            window.addEventListener('hotel:rooms-updated', function () {
+                if (modalEl.classList.contains('show') && start.value && end.value && end.value > start.value) {
+                    loadRooms();
+                }
+            });
         });
     </script>
 
@@ -1130,7 +1143,8 @@
         'use strict';
 
         var POLL_URL = '/api/dashboard/notifications';
-        var POLL_INTERVAL = 60000; // 60 seconds
+        var POLL_INTERVAL = 5000; // 5 seconds for real-time room & status sync
+        var lastRoomsSignature = null;
 
         // Only run on the receptionist overview page (guard: KPI cards must be present)
         if (!document.getElementById('kpi-available')) return;
@@ -1339,16 +1353,104 @@
         }
 
         /**
-         * Update the status of each room card in the grid.
-         * room_statuses is a plain object { "1": "available", "3": "occupied", ... }
-         * room_checkouts is an optional object { "3": "2026-11-12T13:57:00+08:00", ... }
-         * @param {Object} roomStatuses
-         * @param {Object} [roomCheckouts]
-         * @param {Object} [roomBlockingPeriods]
-         * @param {Object} [roomTimes]
+         * Build a new .hotel-room-card DOM element matching receptionist.blade.php.
          */
-        function updateRoomGrid(roomStatuses, roomCheckouts, roomBlockingPeriods, roomTimes) {
+        function createRoomCardElement(room) {
+            var status = room.status === 'maintenance' ? 'under_maintenance' : (room.status || 'available');
+            var roomNumStr = room.room_number_formatted || String(room.room_number || room.id).padStart(2, '0');
+            var isOccupied = status === 'occupied';
+            var isOverdue = Boolean(room.is_overdue);
+
+            var card = document.createElement('div');
+            card.className = 'hotel-room-card' + (isOccupied ? ' is-occupied' : '') + (isOverdue ? ' is-overdue' : '');
+            card.setAttribute('data-status', status);
+            card.setAttribute('data-room-id', String(room.id));
+            card.setAttribute('data-checkout', room.checkout_datetime || '');
+            card.setAttribute('data-reservation-arrival', room.reservation_arrival || '');
+
+            var overlayClass = 'overlay-available';
+            var overlayText = 'AVAILABLE';
+            if (isOccupied) {
+                overlayClass = isOverdue ? 'overlay-overdue' : 'overlay-occupied';
+                overlayText = isOverdue ? 'OVERDUE' : 'OCCUPIED';
+            } else if (status === 'reserved') {
+                overlayClass = 'overlay-reserved';
+                overlayText = 'RESERVED';
+            } else if (status === 'under_maintenance') {
+                overlayClass = 'overlay-maintenance';
+                overlayText = 'UNDER MAINTENANCE';
+            }
+
+            var badgeHtml = '<span class="room-status-badge fw-bold" style="color: #2BAB2B;">Available</span>';
+            if (isOccupied) {
+                badgeHtml = '<span class="room-status-badge fw-bold" style="color: #E87B2C;">Occupied</span>';
+            } else if (status === 'reserved') {
+                badgeHtml = '<span class="room-status-badge fw-bold" style="color: #A8E036;">Reserved</span>';
+            } else if (status === 'under_maintenance') {
+                badgeHtml = '<span class="room-status-badge fw-bold" style="color: #A34665;">Under Maintenance</span>';
+            }
+
+            var hoverHtml = (isOccupied && !isOverdue)
+                ? '<div class="card-hover-action">' +
+                      '<button type="button" class="btn btn-card-amenities text-uppercase btn-trigger-amenity" ' +
+                          'data-room-id="' + room.id + '" data-room-number="' + roomNumStr + '" ' +
+                          'data-guest-name="' + (room.guest_name || '') + '" data-booking-id="' + (room.booking_id || '') + '">' +
+                          'ADD AMENITIES' +
+                      '</button>' +
+                  '</div>'
+                : '';
+
+            card.innerHTML =
+                '<div class="room-image-wrapper">' +
+                    '<img src="{{ asset("images/room.png") }}" alt="Room ' + roomNumStr + '">' +
+                    '<div class="position-absolute top-0 start-0 w-100 h-100 ' + overlayClass + '">' + overlayText + '</div>' +
+                    hoverHtml +
+                '</div>' +
+                '<div class="room-card-body">' +
+                    '<div class="d-flex justify-content-between align-items-baseline mb-2">' +
+                        '<h6 class="room-number-heading">Room ' + roomNumStr + '</h6>' +
+                    '</div>' +
+                    '<div class="d-flex justify-content-between align-items-center mt-auto">' +
+                        '<div>' + badgeHtml + '</div>' +
+                    '</div>' +
+                '</div>';
+
+            return card;
+        }
+
+        /**
+         * Update the status of each room card in the grid, adding new rooms and removing deleted ones.
+         */
+        function updateRoomGrid(roomStatuses, roomCheckouts, roomBlockingPeriods, roomTimes, roomsList) {
             if (!roomStatuses) return;
+
+            var grid = document.getElementById('hotelRoomGrid');
+            if (grid && Array.isArray(roomsList)) {
+                var activeIds = new Set(roomsList.map(function (r) { return String(r.id); }));
+
+                // 1. Remove cards for rooms deleted by Administrator
+                grid.querySelectorAll('.hotel-room-card[data-room-id]').forEach(function (card) {
+                    var rid = card.getAttribute('data-room-id');
+                    if (!activeIds.has(String(rid))) {
+                        card.remove();
+                    }
+                });
+
+                // 2. Add cards for newly added rooms & update room number headings
+                roomsList.forEach(function (room) {
+                    var existing = grid.querySelector('.hotel-room-card[data-room-id="' + room.id + '"]');
+                    var roomNumStr = room.room_number_formatted || String(room.room_number || room.id).padStart(2, '0');
+                    if (!existing) {
+                        var newCard = createRoomCardElement(room);
+                        grid.appendChild(newCard);
+                    } else {
+                        var heading = existing.querySelector('.room-number-heading');
+                        if (heading) {
+                            heading.textContent = 'Room ' + roomNumStr;
+                        }
+                    }
+                });
+            }
 
             var overlayMap = {
                 available:         'overlay-available',
@@ -1601,13 +1703,26 @@
                             }
                         });
                     }
-                    updateRoomGrid(data.room_statuses, data.room_checkouts, data.room_blocking_periods, data.room_times);
+                    updateRoomGrid(data.room_statuses, data.room_checkouts, data.room_blocking_periods, data.room_times, data.rooms);
                     tickOverdueCounters();
+
+                    if (Array.isArray(data.rooms)) {
+                        var sig = JSON.stringify(data.rooms.map(function (r) {
+                            return [r.id, r.room_number, r.status];
+                        }));
+                        if (lastRoomsSignature !== null && sig !== lastRoomsSignature) {
+                            window.dispatchEvent(new CustomEvent('hotel:rooms-updated', { detail: data.rooms }));
+                        }
+                        lastRoomsSignature = sig;
+                    }
                 })
                 .catch(function (err) {
                     console.warn('[Notifications Poll] Failed:', err);
                 });
         }
+
+        // Expose poll globally so cross-tab room sync triggers an immediate refresh
+        window.pollHotelRooms = poll;
 
         // Run overdue ticker every second for live updates
         tickOverdueCounters();
@@ -1887,8 +2002,8 @@
                     var amtFormatted = (amtNum < 0 ? '- \u20b1 ' : '\u20b1 ') + Math.abs(amtNum).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     var isDeposit = charge.type === 'deposit';
                     var valClass = isDeposit ? ' text-success fw-semibold' : (amtNum < 0 ? ' text-danger' : '');
-                    tr.innerHTML = '<td class="small' + (isDeposit ? ' text-success fw-semibold' : '') + '">' + (charge.description || '\u2014') + '</td>' +
-                                   '<td class="text-end small' + valClass + '">' + amtFormatted + '</td>';
+                    tr.innerHTML = '<td class="small text-center align-middle' + (isDeposit ? ' text-success fw-semibold' : '') + '">' + (charge.description || '\u2014') + '</td>' +
+                                   '<td class="text-center align-middle small' + valClass + '">' + amtFormatted + '</td>';
                     tbody.appendChild(tr);
                 });
             }
@@ -1898,5 +2013,55 @@
         });
 
     });
+    </script>
+
+    {{-- Global Real-Time Rooms Synchronization (BroadcastChannel + Storage + /api/rooms fallback) --}}
+    <script>
+    (function () {
+        'use strict';
+
+        var lastGlobalRoomsSig = null;
+
+        function notifyRoomChange() {
+            if (typeof window.pollHotelRooms === 'function') {
+                window.pollHotelRooms();
+            }
+            window.dispatchEvent(new CustomEvent('hotel:rooms-updated'));
+        }
+
+        if (typeof BroadcastChannel !== 'undefined') {
+            try {
+                var roomsBc = new BroadcastChannel('hotel_rooms_sync');
+                roomsBc.onmessage = function () {
+                    notifyRoomChange();
+                };
+            } catch (e) {}
+        }
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'hotel_rooms_updated_at') {
+                notifyRoomChange();
+            }
+        });
+
+        // Lightweight /api/rooms poller for non-overview Receptionist pages (Booking History, Reservations, Billing, Settings)
+        if (!document.getElementById('kpi-available')) {
+            setInterval(function () {
+                fetch('/api/rooms', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+                })
+                .then(function (res) { return res.ok ? res.json() : null; })
+                .then(function (data) {
+                    if (!data || !Array.isArray(data.rooms)) return;
+                    var sig = JSON.stringify(data.rooms.map(function (r) { return [r.id, r.room_number, r.status]; }));
+                    if (lastGlobalRoomsSig !== null && sig !== lastGlobalRoomsSig) {
+                        window.dispatchEvent(new CustomEvent('hotel:rooms-updated', { detail: data.rooms }));
+                    }
+                    lastGlobalRoomsSig = sig;
+                })
+                .catch(function () {});
+            }, 5000);
+        }
+    })();
     </script>
 <!--End of Scripts  -->

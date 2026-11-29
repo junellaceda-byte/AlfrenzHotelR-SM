@@ -1,10 +1,13 @@
 <link rel="stylesheet" href="{{ asset('CSS/Administrator/staff.css') }}">
 
-<div class="card border rounded p-3 p-sm-4 h-100 shadow-sm" style="background-color: #F5F7DF;">
+<div class="d-flex flex-column gap-3 gap-sm-4 accman-page-container">
 
-    <!-- Top Header Area -->
-    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-start align-items-sm-center mb-3 mb-sm-4">
-        <h4 class="fw-bold m-0 fs-5 fs-sm-4 text-dark pt-1 pt-sm-0">Manage Accounts</h4>
+    <!-- Separate Container: Employees Table Section -->
+    <div class="card border rounded p-3 p-sm-4 shadow-sm employees-section-card" id="employeesTableSection" style="background-color: #FAF8F5;">
+
+        <!-- Top Header Area -->
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-start align-items-sm-center mb-3 mb-sm-4">
+            <h4 class="fw-bold m-0 fs-5 fs-sm-4 text-dark pt-1 pt-sm-0">Manage Accounts</h4>
 
         <!-- Action Buttons Container: Add Staff at top; Edit and Delete directly below on mobile -->
         <div class="d-flex flex-column align-items-end gap-0 ms-auto">
@@ -55,8 +58,8 @@
     </div>
 
     <!-- Accounts Box Container -->
-    <div class="border rounded overflow-hidden flex-grow-1 staff-table-wrapper" style="background-color: #F5F7DF;">
-        <div class="table-responsive w-100" style="background-color: #F5F7DF;">
+    <div class="border rounded overflow-hidden flex-grow-1 staff-table-wrapper" style="background-color: #FAF8F5;">
+        <div class="table-responsive w-100" style="background-color: #FAF8F5;">
             <table class="table table-hover mb-0 align-middle staff-table">
                 <colgroup>
                     <col class="col-staff-employee">
@@ -64,73 +67,97 @@
                     <col class="col-staff-contact">
                     <col class="col-staff-status">
                     <col class="col-staff-lastactive">
-                    <col class="col-staff-actions d-none d-md-table-cell">
+                    <col class="col-staff-actions">
                 </colgroup>
                 <thead class="border-bottom" style="background-color: #443627; color: #ffffff;">
                     <tr>
-                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-white" style="background-color: #443627; color: #ffffff;">Employee</th>
-                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-white" style="background-color: #443627; color: #ffffff;">Email</th>
-                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-white" style="background-color: #443627; color: #ffffff;">Contact Number</th>
-                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-white" style="background-color: #443627; color: #ffffff;">Status</th>
-                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-white" style="background-color: #443627; color: #ffffff;">Last active</th>
-                        <!-- Desktop Actions Header (hidden on mobile) -->
-                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-end d-none d-md-table-cell text-white" style="background-color: #443627; color: #ffffff;">Actions</th>
+                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;">Employee</th>
+                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle text-white d-none d-md-table-cell" style="background-color: #443627; color: #ffffff;">Email</th>
+                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;">Contact Number</th>
+                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;">Status</th>
+                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle text-white d-none d-md-table-cell" style="background-color: #443627; color: #ffffff;">Last active</th>
+                        <!-- Actions Header (eye icon visible on mobile & desktop; edit/delete on desktop) -->
+                        <th class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;"><span class="d-none d-md-inline">Actions</span><span class="d-inline d-md-none visually-hidden">View</span></th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($staffs as $staff)
+                        @php
+                            $latestAct = $staff->latestActivity;
+                            $lastActiveText = $latestAct ? ($latestAct->formatted_date . ' ' . $latestAct->formatted_time) : 'Just now';
+                            $lastActiveTitle = $latestAct ? $latestAct->formatted_datetime : 'Just now';
+                        @endphp
                         <tr class="staff-row" data-id="{{ $staff->id }}"
                             data-name="{{ $staff->first_name }} {{ $staff->last_name }}">
-                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 fw-bold staff-cell-employee">
+                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 fw-bold text-center align-middle staff-cell-employee">
                                 {{ $staff->first_name }} {{ $staff->last_name }}</td>
-                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 staff-cell-email">{{ $staff->email }}</td>
-                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 staff-cell-contact">{{ $staff->contact_number }}
+                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle staff-cell-email d-none d-md-table-cell">{{ $staff->email }}</td>
+                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle staff-cell-contact">{{ $staff->contact_number }}
                             </td>
-                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 staff-cell-status">
+                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle staff-cell-status">
                                 @if($staff->is_online)
                                     <span class="badge bg-success rounded-pill px-2.5 py-1.5 fw-semibold staff-status-badge" data-staff-id="{{ $staff->id }}">Online</span>
                                 @else
                                     <span class="badge bg-secondary rounded-pill px-2.5 py-1.5 fw-semibold staff-status-badge" data-staff-id="{{ $staff->id }}">Offline</span>
                                 @endif
                             </td>
-                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-muted text-nowrap staff-cell-lastactive">
-                                @php
-                                    $latestAct = $staff->latestActivity;
-                                @endphp
+                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-muted text-center align-middle text-nowrap staff-cell-lastactive d-none d-md-table-cell">
                                 @if($latestAct)
-                                    <span title="{{ $latestAct->formatted_datetime }}">{{ $latestAct->formatted_date }} {{ $latestAct->formatted_time }}</span>
+                                    <span title="{{ $lastActiveTitle }}">{{ $lastActiveText }}</span>
                                 @else
                                     <span>Just now</span>
                                 @endif
                             </td>
-                            <!-- Desktop Actions Column (hidden on mobile) -->
-                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-end text-nowrap d-none d-md-table-cell">
-                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
-                                    <button type="button" class="btn btn-sm btn-outline-dark" title="Edit"
-                                        data-bs-toggle="modal" data-bs-target="#editStaffModal{{ $staff->id }}">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
-                                            viewBox="0 0 16 16" aria-hidden="true">
-                                            <path
-                                                d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z" />
+                            <!-- Actions Column: Eye icon visible on all viewports; Edit & Delete on desktop -->
+                            <td class="py-2.5 py-sm-3 px-2 px-sm-3 px-md-4 text-center align-middle text-nowrap staff-cell-actions">
+                                <div class="d-inline-flex align-items-center justify-content-center gap-1 gap-md-2">
+                                    <button type="button"
+                                        class="btn btn-sm btn-outline-secondary btn-view-staff"
+                                        title="View Employee Details"
+                                        aria-label="View details for {{ $staff->first_name }} {{ $staff->last_name }}"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#viewStaffDetailsModal"
+                                        data-name="{{ $staff->first_name }} {{ $staff->last_name }}"
+                                        data-username="{{ $staff->username }}"
+                                        data-email="{{ $staff->email }}"
+                                        data-contact="{{ $staff->contact_number }}"
+                                        data-status="{{ $staff->is_online ? 'Online' : 'Offline' }}"
+                                        data-status-online="{{ $staff->is_online ? '1' : '0' }}"
+                                        data-last-active="{{ $lastActiveTitle }}"
+                                        onclick="event.stopPropagation();">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
                                         </svg>
                                     </button>
 
-                                    <form method="POST" action="/staff/{{ $staff->id }}/delete"
-                                        id="staffDeleteForm{{ $staff->id }}" class="d-inline mb-0">
-                                        @csrf
-                                        @method('DELETE')
-                                        <input type="hidden" name="section" value="accman">
-                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete"
-                                            onclick="return confirm('Are you sure you want to delete this staff member?')">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
-                                                fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                    <div class="d-none d-md-inline-flex align-items-center gap-2">
+                                        <button type="button" class="btn btn-sm btn-outline-dark" title="Edit"
+                                            data-bs-toggle="modal" data-bs-target="#editStaffModal{{ $staff->id }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                                                viewBox="0 0 16 16" aria-hidden="true">
                                                 <path
-                                                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
-                                                <path
-                                                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
+                                                    d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z" />
                                             </svg>
                                         </button>
-                                    </form>
+
+                                        <form method="POST" action="/staff/{{ $staff->id }}/delete"
+                                            id="staffDeleteForm{{ $staff->id }}" class="d-inline mb-0">
+                                            @csrf
+                                            @method('DELETE')
+                                            <input type="hidden" name="section" value="accman">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Delete"
+                                                onclick="return confirm('Are you sure you want to delete this staff member?')">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                                    fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                                    <path
+                                                        d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
+                                                    <path
+                                                        d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
                             </td>
                         </tr>
@@ -152,10 +179,11 @@
             </table>
         </div>
     </div>
+    </div>
 
-    <!-- Administrator Credentials Section (Immediately after Receptionist Credentials) -->
-    <div class="card p-4 border rounded shadow-sm mt-4" style="background-color: #F5F7DF;" id="adminCredentialsSection">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Administrator Credentials Section (Separate Container below Employees) -->
+    <div class="card p-3 p-sm-4 border rounded shadow-sm" style="background-color: #FAF8F5;" id="adminCredentialsSection">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
                 <h5 class="fw-bold mb-1" style="color: #443627;">Administrator Credentials</h5>
                 <p class="text-muted small mb-0">Manage and update the Administrator username and login password.</p>
@@ -236,7 +264,7 @@
             <div class="d-flex justify-content-end">
                 <button type="submit"
                         id="saveAdminCredentialsBtn"
-                        class="btn text-white fw-semibold px-4 py-2 opacity-50"
+                        class="btn text-white fw-semibold px-4 py-2 opacity-50 w-100 w-sm-auto"
                         style="background-color: #443627; border-color: #443627; cursor: not-allowed;"
                         disabled>
                     Save Administrator Credentials
@@ -351,6 +379,14 @@
                                 if (lastActiveCell && staff.last_active) {
                                     lastActiveCell.innerHTML = '<span title="' + staff.last_active_title + '">' + staff.last_active + '</span>';
                                 }
+                                var viewBtn = row.querySelector('.btn-view-staff');
+                                if (viewBtn) {
+                                    viewBtn.setAttribute('data-status', staff.is_online ? 'Online' : 'Offline');
+                                    viewBtn.setAttribute('data-status-online', staff.is_online ? '1' : '0');
+                                    if (staff.last_active_title) {
+                                        viewBtn.setAttribute('data-last-active', staff.last_active_title);
+                                    }
+                                }
                             }
                         });
                     }
@@ -360,11 +396,78 @@
                 });
         }
 
+        // View Employee Details Modal population
+        document.querySelectorAll('.btn-view-staff').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var nameEl = document.getElementById('vs_employee_name');
+                var userEl = document.getElementById('vs_employee_username');
+                var emailEl = document.getElementById('vs_employee_email');
+                var contactEl = document.getElementById('vs_employee_contact');
+                var statusEl = document.getElementById('vs_employee_status');
+                var lastActiveEl = document.getElementById('vs_employee_last_active');
+
+                if (nameEl) nameEl.textContent = this.getAttribute('data-name') || '-';
+                if (userEl) userEl.textContent = this.getAttribute('data-username') || '-';
+                if (emailEl) emailEl.textContent = this.getAttribute('data-email') || '-';
+                if (contactEl) contactEl.textContent = this.getAttribute('data-contact') || '-';
+                if (lastActiveEl) lastActiveEl.textContent = this.getAttribute('data-last-active') || 'Just now';
+
+                if (statusEl) {
+                    var isOnline = this.getAttribute('data-status-online') === '1';
+                    statusEl.textContent = isOnline ? 'Online' : 'Offline';
+                    statusEl.className = 'badge rounded-pill px-2.5 py-1.5 fw-semibold ' + (isOnline ? 'bg-success' : 'bg-secondary');
+                }
+            });
+        });
+
         // Initial real-time sync, then poll staff online/offline status every 2 seconds
         syncStaffStatuses();
         setInterval(syncStaffStatuses, 2000);
     });
 </script>
+
+<!-- View Employee Details Modal -->
+<div class="modal fade" id="viewStaffDetailsModal" tabindex="-1" aria-labelledby="viewStaffDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-start border-0 shadow overflow-hidden">
+            <div class="modal-header border-0 text-white" style="background-color: #443627;">
+                <h5 class="modal-title fw-bold text-white" id="viewStaffDetailsModalLabel">Employee Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3 p-sm-4" style="background-color: #FAF8F5;">
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                        <div class="text-muted small fw-semibold text-uppercase">Employee</div>
+                        <div class="fw-bold text-dark" id="vs_employee_name">-</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="text-muted small fw-semibold text-uppercase">Username</div>
+                        <div class="fw-semibold text-dark" id="vs_employee_username">-</div>
+                    </div>
+                    <div class="col-12">
+                        <div class="text-muted small fw-semibold text-uppercase">Email</div>
+                        <div class="text-dark text-break" id="vs_employee_email">-</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="text-muted small fw-semibold text-uppercase">Contact Number</div>
+                        <div class="text-dark" id="vs_employee_contact">-</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="text-muted small fw-semibold text-uppercase">Status</div>
+                        <div><span class="badge bg-secondary rounded-pill px-2.5 py-1.5 fw-semibold" id="vs_employee_status">Offline</span></div>
+                    </div>
+                    <div class="col-12">
+                        <div class="text-muted small fw-semibold text-uppercase">Last Active</div>
+                        <div class="text-dark" id="vs_employee_last_active">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0" style="background-color: #443627;">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Included ONLY ONCE at the very bottom -->
 @include('Administrator.modals.addacc')

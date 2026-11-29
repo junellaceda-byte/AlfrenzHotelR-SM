@@ -14,7 +14,7 @@
     min-width: 540px;
     font-size: 0.92rem;
     table-layout: auto;
-    background-color: #f5f7df;
+    background-color: #FAF8F5;
 }
 
 .amenities-table thead,
@@ -24,12 +24,20 @@
     background-color: #443627 !important;
     color: #ffffff !important;
     border-color: rgba(245, 247, 223, 0.2) !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+.amenities-table tbody td,
+.amenities-table td {
+    text-align: center !important;
+    vertical-align: middle !important;
 }
 
 .amenities-table tbody tr,
 .amenities-table tbody td {
     background-color: #eeefe1 !important;
-    --bs-table-bg: #f5f7df !important;
+    --bs-table-bg: #FAF8F5 !important;
 }
 
 .amenities-table .col-amenity {
@@ -96,7 +104,7 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    max-height: calc(100vh - 220px);
+    max-height: max(220px, calc(100dvh - 220px));
     overflow: hidden;
     position: relative;
 }
@@ -172,25 +180,11 @@
 .amenities-table .form-switch {
     cursor: pointer;
     padding-left: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    vertical-align: middle;
 }
-
-/* Previous SVG-based toggle styles preserved:
-.amenities-table .form-switch .amenity-toggle-switch {
-    width: 2.75rem;
-    height: 1.4rem;
-    margin-left: 0;
-    cursor: pointer;
-    background-color: #ffffff;
-    border: 1.5px solid #adb5bd;
-    border-radius: 999px;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%238c939a'/%3e%3c/svg%3e");
-    background-position: left center;
-    transition:
-        background-position 0.15s ease-in-out,
-        border-color 0.15s ease-in-out,
-        box-shadow 0.15s ease-in-out;
-}
-*/
 
 .amenities-table .form-switch .amenity-toggle-switch {
     position: relative;
@@ -198,12 +192,15 @@
     -webkit-appearance: none;
     width: 2.75rem;
     height: 1.45rem;
-    margin-left: 0;
+    margin: 0;
     cursor: pointer;
     background-color: #ffffff;
     background-image: none !important;
     border: 1.5px solid #adb5bd;
-    border-radius: 999px;
+    border-radius: 50rem !important; /* Full ellipse / pill-shaped track */
+    box-sizing: border-box;
+    display: inline-block;
+    vertical-align: middle;
     transition:
         border-color 0.15s ease-in-out,
         box-shadow 0.15s ease-in-out;
@@ -214,9 +211,9 @@
     position: absolute;
     top: 50%;
     left: 0.18rem;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
+    width: 1.02rem;
+    height: 1.02rem;
+    border-radius: 50rem !important; /* Ellipse / pill round knob */
     background-color: #8c939a;
     transform: translateY(-50%);
     transition:
@@ -279,13 +276,14 @@
     .amenities-table .form-switch .amenity-toggle-switch {
         width: 2.25rem;
         height: 1.2rem;
+        border-radius: 50rem !important; /* Ellipse / pill on mobile */
     }
 
     .amenities-table .form-switch .amenity-toggle-switch::before {
         left: 0.14rem;
         width: 0.82rem;
         height: 0.82rem;
-        border-radius: 50%;
+        border-radius: 50rem !important;
     }
 
     .amenities-table .form-switch .amenity-toggle-switch:checked::before {
@@ -320,8 +318,30 @@
 }
 
 @media (max-width: 575.98px) {
+    :root {
+        --amenity-cube-size: 48px;
+    }
+
     .amenities-table {
-        font-size: 0.825rem;
+        font-size: 0.78rem;
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .amenities-table .col-amenity { width: 26%; min-width: 0 !important; }
+    .amenities-table .col-price   { width: 22%; min-width: 0 !important; }
+    .amenities-table .col-charged { width: 32%; min-width: 0 !important; }
+    .amenities-table .col-offered { width: 20%; min-width: 0 !important; }
+
+    .amenities-table td,
+    .amenities-table th {
+        padding-left: 0.4rem !important;
+        padding-right: 0.4rem !important;
+    }
+
+    .amenities-table td:nth-child(3) {
+        white-space: normal !important;
+        word-break: break-word !important;
     }
 
     .amenities-table .btn-sm {

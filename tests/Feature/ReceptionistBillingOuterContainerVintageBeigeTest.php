@@ -88,8 +88,8 @@ class ReceptionistBillingOuterContainerVintageBeigeTest extends TestCase
         // 3. Existing table header remains Vintage Brown #6A4435
         $response->assertSee('background-color: #6A4435', false);
 
-        // 4. Existing data rows remain Beige Green #F2F6D0
-        $response->assertSee('background-color: #F2F6D0', false);
+        // 4. Existing data rows remain Beige Green #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
 
         // 5. Text readability, pagination, action buttons preserved
         $response->assertSee('Pending Payments');

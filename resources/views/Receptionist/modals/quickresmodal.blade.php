@@ -356,7 +356,7 @@
                     </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4 p-lg-4" style="background-color: #EFEABB; color: #000000;">
+                <div class="modal-body p-4 p-lg-4" style="background-color: #F4EFEA; color: #000000;">
                     <small class="mb-4 d-block fw-semibold" style="color: #000000;">Create a new bill, add charges, and process payment.</small>
                     
                     <div class="row g-4">
@@ -591,26 +591,26 @@
                 <div class="fw-bold small mb-2 text-muted text-uppercase">Itemized Breakdown</div>
                 <table class="table table-sm table-borderless mb-0">
                     <thead class="table-light">
-                        <tr>
-                            <th>Description</th>
-                            <th class="text-end">Amount</th>
+                        <tr class="text-center align-middle">
+                            <th class="text-center align-middle">Description</th>
+                            <th class="text-center align-middle">Amount</th>
                         </tr>
                     </thead>
                     <tbody id="pd_charges_body">
                         <!-- populated by JS -->
                     </tbody>
                     <tfoot>
-                        <tr class="border-top">
-                            <th id="pd_total_label">Grand Total</th>
-                            <th class="text-end" id="pd_grand_total">—</th>
+                        <tr class="border-top text-center align-middle">
+                            <th id="pd_total_label" class="text-center align-middle">Grand Total</th>
+                            <th class="text-center align-middle" id="pd_grand_total">—</th>
                         </tr>
-                        <tr id="pd_deposit_row" class="text-success d-none">
-                            <th>Advance Deposit</th>
-                            <th class="text-end" id="pd_advance_deposit">—</th>
+                        <tr id="pd_deposit_row" class="text-success d-none text-center align-middle">
+                            <th class="text-center align-middle">Advance Deposit</th>
+                            <th class="text-center align-middle" id="pd_advance_deposit">—</th>
                         </tr>
-                        <tr class="border-top d-none" id="pd_remaining_row">
-                            <th>Remaining Payment</th>
-                            <th class="text-end fw-bold text-primary" id="pd_remaining_payment">—</th>
+                        <tr class="border-top d-none text-center align-middle" id="pd_remaining_row">
+                            <th class="text-center align-middle">Remaining Payment</th>
+                            <th class="text-center align-middle fw-bold text-primary" id="pd_remaining_payment">—</th>
                         </tr>
                     </tfoot>
                 </table>

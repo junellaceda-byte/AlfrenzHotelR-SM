@@ -8,7 +8,7 @@
             </div>
             <form id="adminBlockRoomForm" method="POST" action="{{ route('room-block.store') }}" novalidate>
                 @csrf
-                <div class="modal-body p-4" style="background-color: #F5F7DF;">
+                <div class="modal-body p-4" style="background-color: #FAF8F5;">
                     <p class="small text-muted mb-3">Choose the start and end dates/times for room maintenance.</p>
 
                     <div class="row g-2 mb-3">
@@ -62,7 +62,7 @@
                 </div>
                 <div class="modal-footer border-0" style="background-color: #443627;">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn fw-bold px-3" style="background-color: #F5F7DF; color: #443627;">Block Room</button>
+                    <button type="submit" class="btn fw-bold px-3" style="background-color: #FAF8F5; color: #443627;">Block Room</button>
                 </div>
             </form>
         </div>

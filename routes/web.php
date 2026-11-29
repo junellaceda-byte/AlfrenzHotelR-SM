@@ -20,6 +20,7 @@ use App\Models\SystemSetting;
 use App\Models\User;
 use App\Services\ActivityLogService;
 use App\Services\SalesReportExcelExportService;
+use App\Services\SalesReportPdfExportService;
 use App\Services\SystemFormatService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -282,24 +283,37 @@ Route::get('/admindashboard', function (Request $request) {
 // Admin Room Management Routes
 Route::post('/admin/rooms/store', function (Request $request) {
     $validated = $request->validate([
-        'room_number' => 'required|string|max:50|unique:rooms,room_number',
+        'room_number' => ['required', 'string', 'max:50', Rule::unique('rooms', 'room_number')->whereNull('deleted_at')],
         'short_stay_rate' => 'required|numeric|min:0',
         'overnight_rate' => 'required|numeric|min:0',
     ]);
 
-    Room::create([
-        'room_number' => $validated['room_number'],
-        'short_stay_rate' => (float) $validated['short_stay_rate'],
-        'overnight_rate' => (float) $validated['overnight_rate'],
-        'status' => 'available',
-    ]);
+    $trashedRoom = Room::onlyTrashed()
+        ->where('room_number', $validated['room_number'])
+        ->first();
+
+    if ($trashedRoom) {
+        $trashedRoom->restore();
+        $trashedRoom->update([
+            'short_stay_rate' => (float) $validated['short_stay_rate'],
+            'overnight_rate' => (float) $validated['overnight_rate'],
+            'status' => 'available',
+        ]);
+    } else {
+        Room::create([
+            'room_number' => $validated['room_number'],
+            'short_stay_rate' => (float) $validated['short_stay_rate'],
+            'overnight_rate' => (float) $validated['overnight_rate'],
+            'status' => 'available',
+        ]);
+    }
 
     return redirect('/admindashboard?section=rooms')->with('success', 'Room '.$validated['room_number'].' created successfully.');
 })->name('admin.rooms.store');
 
 Route::put('/admin/rooms/{id}/update', function (Request $request, $id) {
     $validated = $request->validate([
-        'room_number' => 'required|string|max:50|unique:rooms,room_number,'.$id,
+        'room_number' => ['required', 'string', 'max:50', Rule::unique('rooms', 'room_number')->ignore($id)],
         'short_stay_rate' => 'required|numeric|min:0',
         'overnight_rate' => 'required|numeric|min:0',
         'status' => 'nullable|in:available,occupied,under_maintenance,reserved',
@@ -697,6 +711,7 @@ Route::get('/api/admin/sales-report/amenities-comparison', [DashboardApiControll
 Route::get('/api/admin/monthly-target', [DashboardApiController::class, 'getMonthlyTarget'])->name('api.admin.monthly-target.show');
 Route::post('/api/admin/monthly-target', [DashboardApiController::class, 'saveMonthlyTarget'])->name('api.admin.monthly-target');
 Route::get('/api/amenities', [DashboardApiController::class, 'amenities'])->name('api.amenities');
+Route::get('/api/rooms', [DashboardApiController::class, 'rooms'])->name('api.rooms');
 
 // Real-time Staff Statuses API (Online / Offline status tracking for Account Management)
 Route::get('/api/admin/staff/statuses', function () {
@@ -784,34 +799,40 @@ Route::get('/api/admin/activities', function (Request $request) {
     ]);
 })->name('api.admin.activities');
 
-// Sales Report CSV & Customizable Excel (.xlsx) Export
+// Sales Report PDF & Export
+Route::get('/admin/sales-report/export-pdf', function (Request $request) {
+    $filterParams = [
+        'timeframe' => $request->input('timeframe'),
+        'year' => $request->input('year'),
+        'month' => $request->input('month'),
+        'date' => $request->input('date'),
+    ];
+
+    return app(SalesReportPdfExportService::class)->export($filterParams);
+})->name('admin.sales-report.export-pdf');
+
+// Sales Report Export (Supports format=pdf, format=xlsx, format=csv)
 Route::get('/admin/sales-report/export', function (Request $request) {
     $format = strtolower((string) $request->input('format', ''));
 
-    if ($format === 'xlsx' || $request->has('header_bg')) {
-        $filterParams = [
-            'timeframe' => $request->input('timeframe'),
-            'year' => $request->input('year'),
-            'month' => $request->input('month'),
-            'date' => $request->input('date'),
-        ];
+    $filterParams = [
+        'timeframe' => $request->input('timeframe'),
+        'year' => $request->input('year'),
+        'month' => $request->input('month'),
+        'date' => $request->input('date'),
+    ];
 
-        // Fixed Vintage Brown & Beige palette (customizable theme option removed per specification)
-        // Original:
-        // $colors = [
-        //     'header_bg' => (string) $request->input('header_bg', '#443627'),
-        //     'header_text' => (string) $request->input('header_text', '#FFFFFF'),
-        //     'body_text' => (string) $request->input('body_text', '#212529'),
-        //     'accent_color' => (string) $request->input('accent_color', '#6A4435'),
-        //     'row_bg' => (string) $request->input('row_bg', '#F8F9FA'),
-        //     'summary_color' => (string) $request->input('summary_color', '#2E7D32'),
-        // ];
+    if ($format === 'pdf') {
+        return app(SalesReportPdfExportService::class)->export($filterParams);
+    }
+
+    if ($format === 'xlsx' || $request->has('header_bg')) {
         $colors = [
             'header_bg' => '#443627',
-            'header_text' => '#F5F7DF',
+            'header_text' => '#FAF8F5',
             'body_text' => '#2C221A',
             'accent_color' => '#6A4435',
-            'row_bg' => '#F5F7DF',
+            'row_bg' => '#FAF8F5',
             'summary_color' => '#443627',
         ];
 

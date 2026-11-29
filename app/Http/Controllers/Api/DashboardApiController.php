@@ -60,15 +60,16 @@ class DashboardApiController
             ->update(['is_active' => false]);
 
         // Calculate accurate room statuses and checkouts matching DashboardController
-        $rooms = Room::all();
+        $rooms = Room::all()->sortBy('room_number', SORT_NATURAL)->values();
         $roomStatuses = [];
         $roomCheckouts = [];
         $roomTimes = [];
         $roomBlockingPeriods = [];
         $roomReservationArrivals = [];
+        $roomsPayload = [];
 
         foreach ($rooms as $room) {
-            $booking = Booking::where(function ($q) use ($room) {
+            $booking = Booking::with('guest')->where(function ($q) use ($room) {
                 $q->whereJsonContains('booked_rooms', (string) $room->id)
                     ->orWhereJsonContains('booked_rooms', $room->id);
             })
@@ -87,20 +88,46 @@ class DashboardApiController
                 ->orderBy('start_date')
                 ->first();
 
+            $isOverdue = false;
+            $overdueFormatted = null;
+            $checkoutDatetime = null;
+            $blockingPeriod = null;
+            $reservationArrival = null;
+            $guestName = null;
+            $bookingId = null;
+            $timeRange = null;
+
             if ($block) {
                 $status = 'under_maintenance';
                 $startFormatted = SystemFormatService::formatDateTime($block->start_date);
                 $endFormatted = SystemFormatService::formatDateTime($block->end_date);
-                $roomBlockingPeriods[$room->id] = "Start: {$startFormatted} and End: {$endFormatted}";
+                $blockingPeriod = "Start: {$startFormatted} and End: {$endFormatted}";
+                $roomBlockingPeriods[$room->id] = $blockingPeriod;
             } elseif ($booking) {
                 $status = 'occupied';
+                $guestName = $booking->guest ? trim(($booking->guest->fname ?? 'Guest').' '.($booking->guest->lname ?? '')) : 'Guest';
+                $bookingId = $booking->id;
                 $checkIn = Carbon::parse($booking->check_in_datetime);
                 $checkOut = Carbon::parse($booking->check_out_datetime);
-                $roomCheckouts[$room->id] = $checkOut->toIso8601String();
-                $roomTimes[$room->id] = [
+                $checkoutDatetime = $checkOut->toIso8601String();
+                $roomCheckouts[$room->id] = $checkoutDatetime;
+                $timeRange = [
                     'in' => SystemFormatService::formatTime($checkIn),
                     'out' => SystemFormatService::formatTime($checkOut),
                 ];
+                $roomTimes[$room->id] = $timeRange;
+
+                if ($checkOut->lt($now)) {
+                    $isOverdue = true;
+                    $diff = (int) abs($now->diffInSeconds($checkOut, false));
+                    $days = intdiv($diff, 86400);
+                    $hours = intdiv($diff % 86400, 3600);
+                    $minutes = intdiv($diff % 3600, 60);
+                    $seconds = $diff % 60;
+                    $overdueFormatted = $days > 0
+                        ? sprintf('%dd %02d:%02d:%02d', $days, $hours, $minutes, $seconds)
+                        : sprintf('%02d:%02d:%02d', $hours, $minutes, $seconds);
+                }
             } else {
                 $reservation = Reservation::where(function ($q) use ($room) {
                     $q->whereJsonContains('selected_rooms', (string) $room->id)
@@ -124,10 +151,12 @@ class DashboardApiController
                     $status = 'reserved';
                     if ($reservation) {
                         $arrivalStart = Carbon::parse($reservation->reservation_start_date);
-                        $roomReservationArrivals[$room->id] = SystemFormatService::formatDateTime($arrivalStart);
+                        $reservationArrival = SystemFormatService::formatDateTime($arrivalStart);
+                        $roomReservationArrivals[$room->id] = $reservationArrival;
                     } elseif ($reservedBooking) {
                         $arrivalStart = Carbon::parse($reservedBooking->check_in_datetime);
-                        $roomReservationArrivals[$room->id] = SystemFormatService::formatDateTime($arrivalStart);
+                        $reservationArrival = SystemFormatService::formatDateTime($arrivalStart);
+                        $roomReservationArrivals[$room->id] = $reservationArrival;
                     }
                 } else {
                     $status = 'available';
@@ -135,6 +164,22 @@ class DashboardApiController
             }
 
             $roomStatuses[$room->id] = $status;
+            $roomsPayload[] = [
+                'id' => $room->id,
+                'room_number' => $room->room_number,
+                'room_number_formatted' => Room::formatRoomNumber($room->room_number ?? $room->id),
+                'status' => $status,
+                'short_stay_rate' => (float) $room->short_stay_rate,
+                'overnight_rate' => (float) $room->overnight_rate,
+                'time_range' => $timeRange,
+                'checkout_datetime' => $checkoutDatetime,
+                'is_overdue' => $isOverdue,
+                'overdue_formatted' => $overdueFormatted,
+                'blocking_period' => $blockingPeriod,
+                'reservation_arrival' => $reservationArrival,
+                'guest_name' => $guestName,
+                'booking_id' => $bookingId,
+            ];
         }
 
         // Current KPI counts for the Overview cards
@@ -153,6 +198,7 @@ class DashboardApiController
                 'maintenance' => $maintenanceCount,
                 'total' => $totalRooms,
             ],
+            'rooms' => $roomsPayload,
             'room_statuses' => $roomStatuses,
             'room_checkouts' => $roomCheckouts,
             'room_times' => $roomTimes,
@@ -169,6 +215,31 @@ class DashboardApiController
                 'is_available' => (bool) $a->offered,
             ]),
             'server_time' => $now->toIso8601String(),
+        ]);
+    }
+
+    /**
+     * Real-time rooms endpoint for Receptionist synchronization without page refresh.
+     */
+    public function rooms()
+    {
+        $rooms = Room::all()
+            ->sortBy('room_number', SORT_NATURAL)
+            ->values()
+            ->map(fn ($r) => [
+                'id' => $r->id,
+                'room_number' => $r->room_number,
+                'room_number_formatted' => Room::formatRoomNumber($r->room_number ?? $r->id),
+                'status' => $r->status,
+                'short_stay_rate' => (float) $r->short_stay_rate,
+                'overnight_rate' => (float) $r->overnight_rate,
+            ]);
+
+        return response()->json([
+            'status' => 'success',
+            'rooms' => $rooms,
+            'count' => $rooms->count(),
+            'server_time' => now()->setTimezone('Asia/Manila')->toIso8601String(),
         ]);
     }
 

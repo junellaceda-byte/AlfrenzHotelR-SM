@@ -274,7 +274,10 @@ class ReservationController
 
         $bookedRoomIds = $availability->conflictingRoomIds($startParsed, $endParsed);
 
-        $availableRooms = Room::whereNotIn('id', $bookedRoomIds)->get();
+        $availableRooms = Room::whereNotIn('id', $bookedRoomIds)
+            ->get()
+            ->sortBy('room_number', SORT_NATURAL)
+            ->values();
 
         return response()->json($availableRooms);
     }

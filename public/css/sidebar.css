@@ -152,21 +152,33 @@
 
 /* Room Button */
 .bn-room-btn {
-    border: 1px solid #6a4435;
+    border: 1px solid #734F46;
     background: #fff;
-    color: #6a4435;
+    color: #734F46;
     border-radius: 6px;
-    padding: 0.35rem 0.75rem;
+    padding: 0.45rem 0.5rem;
     font-weight: 600;
     font-size: 0.85rem;
+    width: 100%;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
 }
 
 .bn-room-btn:hover {
-    background: #f3e9e4;
+    background: #f7ede8;
+    color: #734F46;
+    border-color: #734F46;
 }
 
 .bn-room-btn.active {
-    background: #6a4435;
+    background: #734F46;
+    border-color: #734F46;
     color: #fff;
 }
 

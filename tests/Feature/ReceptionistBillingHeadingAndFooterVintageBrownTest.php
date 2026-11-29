@@ -85,7 +85,7 @@ class ReceptionistBillingHeadingAndFooterVintageBrownTest extends TestCase
         // 2. Footer areas have Vintage Brown #443627 background and readable text
         $response->assertSee('card-footer', false);
         $response->assertSee('background-color: #443627', false);
-        $response->assertSee('color: #F5F7DF', false);
+        $response->assertSee('color: #FAF8F5', false);
         $response->assertSee('Showing 1 to 1 of 1 result(s)');
 
         // 3. Table headers preserve Vintage Brown #6A4435
@@ -93,8 +93,8 @@ class ReceptionistBillingHeadingAndFooterVintageBrownTest extends TestCase
         $response->assertSee('Due Date');
         $response->assertSee('Date Paid');
 
-        // 4. Data rows preserve Beige Green #F2F6D0
-        $response->assertSee('background-color: #F2F6D0', false);
+        // 4. Data rows preserve Beige Green #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
 
         // 5. Buttons and functionality are preserved
         $response->assertSee('Pay Now');

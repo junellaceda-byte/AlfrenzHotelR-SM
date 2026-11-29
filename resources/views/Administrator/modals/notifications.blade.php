@@ -16,7 +16,7 @@
             </div>
 
             <!-- Modal Body -->
-            <div class="modal-body p-4" id="adminNotificationsModalBody" style="background-color: #F5F7DF;">
+            <div class="modal-body p-4" id="adminNotificationsModalBody" style="background-color: #FAF8F5;">
                 <div class="text-center py-4 text-secondary">
                     <p class="mb-0 fw-semibold fst-italic" style="font-style: italic;">Loading notifications...</p>
                     <small class="text-muted d-block mt-1">Fetching real-time records from Receptionist Billing and Reservations...</small>
@@ -25,7 +25,7 @@
 
             <!-- Modal Footer (matches Receptionist modal style) -->
             <div class="modal-footer border-0 pt-2 pb-2" style="background-color: #443627;">
-                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #F5F7DF;" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #FAF8F5;" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

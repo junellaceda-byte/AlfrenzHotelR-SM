@@ -10,7 +10,7 @@
             <form method="POST" action="/staff/store">
                 @csrf
                 <input type="hidden" name="section" value="accman">
-                <div class="modal-body p-4" style="background-color: #F5F7DF;">
+                <div class="modal-body p-4" style="background-color: #FAF8F5;">
                     <div class="mb-3">
                         <label class="form-label fw-bold small mb-1" style="color: #443627;">First Name <span class="text-danger">*</label>
                         <input type="text" name="first_name" class="form-control" required>
@@ -86,7 +86,7 @@
                 </div>
                 <div class="modal-footer border-0" style="background-color: #443627;">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn fw-bold" style="background-color: #F5F7DF; color: #443627;">Save Staff</button>
+                    <button type="submit" class="btn fw-bold" style="background-color: #FAF8F5; color: #443627;">Save Staff</button>
                 </div>
             </form>
         </div>

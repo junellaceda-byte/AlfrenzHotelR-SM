@@ -2,7 +2,7 @@
 <link href="{{ asset('css/grid-overlay.css') }}" rel="stylesheet">
 <link href="{{ asset('css/Administrator/rooms.css') }}" rel="stylesheet">
 
-<div class="card p-3 p-sm-4 border rounded shadow-sm" style="background-color: #F5F7DF;">
+<div class="card p-3 p-sm-4 border rounded shadow-sm" style="background-color: #FAF8F5;">
     <!-- Header with Action Buttons -->
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
@@ -20,12 +20,12 @@
     </div>
 
     <!-- 4 Status Summary Cards (Available, Occupied, Reserved, Under Maintenance) -->
-    <div class="row g-3 mb-4">
+    <div class="row g-2 g-sm-3 mb-4 rooms-kpi-row">
         <!-- Available (Green #2BAB2B background with white text and icon) -->
         <div class="col-6 col-xl-3">
-            <div class="kpi-card kpi-card-available p-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0 text-white" style="background-color: #2BAB2B !important; background: #2BAB2B !important;">
-                <div>
-                    <div class="kpi-card-title text-uppercase mb-2 text-white" style="color: #ffffff; opacity: 0.95;">Available</div>
+            <div class="kpi-card rooms-kpi-card kpi-card-available p-2 p-sm-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0 text-white" style="background-color: #2BAB2B !important; background: #2BAB2B !important;">
+                <div class="rooms-kpi-text">
+                    <div class="kpi-card-title text-uppercase mb-1 mb-sm-2 text-white" style="color: #ffffff; opacity: 0.95;">Available</div>
                     <div class="kpi-card-number text-white fw-bold" id="admin-kpi-available" style="color: #ffffff;">{{ $availableRooms ?? 0 }}</div>
                 </div>
                 <div class="kpi-icon-box rounded-circle border border-2 border-white text-white" style="background-color: rgba(255, 255, 255, 0.18); border-color: #ffffff !important;">
@@ -36,9 +36,9 @@
 
         <!-- Occupied (Orange #E87B2C background with white text and icon) -->
         <div class="col-6 col-xl-3">
-            <div class="kpi-card kpi-card-occupied p-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0 text-white" style="background-color: #E87B2C !important; background: #E87B2C !important;">
-                <div>
-                    <div class="kpi-card-title text-uppercase mb-2 text-white" style="color: #ffffff; opacity: 0.95;">Occupied</div>
+            <div class="kpi-card rooms-kpi-card kpi-card-occupied p-2 p-sm-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0 text-white" style="background-color: #E87B2C !important; background: #E87B2C !important;">
+                <div class="rooms-kpi-text">
+                    <div class="kpi-card-title text-uppercase mb-1 mb-sm-2 text-white" style="color: #ffffff; opacity: 0.95;">Occupied</div>
                     <div class="kpi-card-number text-white fw-bold" id="admin-kpi-occupied" style="color: #ffffff;">{{ $occupiedRooms ?? 0 }}</div>
                 </div>
                 <div class="kpi-icon-box rounded-circle border border-2 border-white text-white" style="background-color: rgba(255, 255, 255, 0.18); border-color: #ffffff !important;">
@@ -49,9 +49,9 @@
 
         <!-- Reserved (Lime Green #A8E036 background with dark contrasting text and icon) -->
         <div class="col-6 col-xl-3">
-            <div class="kpi-card kpi-card-reserved p-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0" style="background-color: #A8E036 !important; background: #A8E036 !important; color: #1c2a08;">
-                <div>
-                    <div class="kpi-card-title text-uppercase mb-2 fw-bold" style="color: #1c2a08; opacity: 0.9;">Reserved</div>
+            <div class="kpi-card rooms-kpi-card kpi-card-reserved p-2 p-sm-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0" style="background-color: #A8E036 !important; background: #A8E036 !important; color: #1c2a08;">
+                <div class="rooms-kpi-text">
+                    <div class="kpi-card-title text-uppercase mb-1 mb-sm-2 fw-bold" style="color: #1c2a08; opacity: 0.9;">Reserved</div>
                     <div class="kpi-card-number fw-bold" id="admin-kpi-reserved" style="color: #1c2a08;">{{ $reservedRooms ?? 0 }}</div>
                 </div>
                 <div class="kpi-icon-box rounded-circle border border-2" style="background-color: rgba(28, 42, 8, 0.12); border-color: #1c2a08 !important;">
@@ -62,9 +62,9 @@
 
         <!-- Under Maintenance (Muted Rose #A34665 background with white text and icon) -->
         <div class="col-6 col-xl-3">
-            <div class="kpi-card kpi-card-maintenance p-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0 text-white" style="background-color: #A34665 !important; background: #A34665 !important;">
-                <div>
-                    <div class="kpi-card-title text-uppercase mb-2 text-white" style="color: #ffffff; opacity: 0.95;">Under Maintenance</div>
+            <div class="kpi-card rooms-kpi-card kpi-card-maintenance p-2 p-sm-3 d-flex justify-content-between align-items-center h-100 shadow-sm border-0 text-white" style="background-color: #A34665 !important; background: #A34665 !important;">
+                <div class="rooms-kpi-text">
+                    <div class="kpi-card-title text-uppercase mb-1 mb-sm-2 text-white" style="color: #ffffff; opacity: 0.95;">Under Maintenance</div>
                     <div class="kpi-card-number text-white fw-bold" id="admin-kpi-maintenance" style="color: #ffffff;">{{ $underMaintenanceRooms ?? 0 }}</div>
                 </div>
                 <div class="kpi-icon-box rounded-circle border border-2 border-white text-white" style="background-color: rgba(255, 255, 255, 0.18); border-color: #ffffff !important;">
@@ -151,7 +151,7 @@
                         <span>Ovn: <strong>₱{{ number_format((float) $room->overnight_rate, 2) }}</strong></span>
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mt-auto">
                         <!-- Status text badge -->
                         <div>
                             @if($room->status === 'occupied')
@@ -207,3 +207,20 @@
 <!-- Add Room & Block Room Modals -->
 @include('Administrator.modals.addroom')
 @include('Administrator.modals.blockroom')
+
+@if(session('success'))
+<script>
+    (function () {
+        if (typeof BroadcastChannel !== 'undefined') {
+            try {
+                var bc = new BroadcastChannel('hotel_rooms_sync');
+                bc.postMessage({ updated_at: Date.now() });
+                bc.close();
+            } catch (e) {}
+        }
+        try {
+            localStorage.setItem('hotel_rooms_updated_at', String(Date.now()));
+        } catch (e) {}
+    })();
+</script>
+@endif

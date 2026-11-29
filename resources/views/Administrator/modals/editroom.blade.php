@@ -9,7 +9,7 @@
             <form method="POST" action="{{ route('admin.rooms.update', $room->id) }}">
                 @csrf
                 @method('PUT')
-                <div class="modal-body p-4" style="background-color: #F5F7DF;">
+                <div class="modal-body p-4" style="background-color: #FAF8F5;">
                     <div class="mb-3">
                         <label class="form-label fw-bold small mb-1" style="color: #443627;">Room Number</label>
                         <input type="text" name="room_number" class="form-control" value="{{ $room->room_number }}" required>
@@ -41,7 +41,7 @@
                 </div>
                 <div class="modal-footer border-0" style="background-color: #443627;">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn fw-bold px-3" style="background-color: #F5F7DF; color: #443627;">Update Room</button>
+                    <button type="submit" class="btn fw-bold px-3" style="background-color: #FAF8F5; color: #443627;">Update Room</button>
                 </div>
             </form>
         </div>

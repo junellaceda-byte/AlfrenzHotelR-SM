@@ -87,11 +87,11 @@
                 <h6 class="modal-title fw-bold text-white" id="logoutConfirmModalLabel">Confirm Logout</h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body text-center py-4" style="background-color: #F5F7DF;">
+            <div class="modal-body text-center py-4" style="background-color: #FAF8F5;">
                 <p class="mb-0 fw-semibold" style="color: #2b2219;">Are you sure you want to logout?</p>
             </div>
             <div class="modal-footer border-0 pt-2 pb-2 justify-content-center gap-2" style="background-color: #443627;">
-                <button type="button" class="btn btn-sm px-3 fw-semibold text-decoration-underline" style="color: #F5F7DF; background: transparent; border: none;" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-sm px-3 fw-semibold text-decoration-underline" style="color: #FAF8F5; background: transparent; border: none;" data-bs-dismiss="modal">Cancel</button>
                 <a href="{{ route('logout') }}" class="btn btn-sm btn-danger px-3 fw-semibold" id="adminConfirmLogoutBtn">Logout</a>
             </div>
         </div>

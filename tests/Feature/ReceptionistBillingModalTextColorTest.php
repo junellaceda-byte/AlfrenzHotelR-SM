@@ -63,7 +63,7 @@ class ReceptionistBillingModalTextColorTest extends TestCase
         $response->assertSee('Billing Process - Elena Reyes', false);
 
         // 2. Verify modal body and elements have color: #000000
-        $response->assertSee('style="background-color: #EFEABB; color: #000000;"', false);
+        $response->assertSee('style="background-color: #F4EFEA; color: #000000;"', false);
         $response->assertSee('style="color: #000000;"', false);
         $response->assertSee('Guest & Room Information', false);
         $response->assertSee('Charges & Add-ons', false);

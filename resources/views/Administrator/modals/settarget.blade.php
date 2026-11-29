@@ -61,7 +61,7 @@
                 </div>
                 <div class="modal-footer border-0 px-4 py-3" style="background-color: #443627;">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" id="saveTargetSubmitBtn" class="btn fw-semibold" style="background-color: #F5F7DF; color: #443627;">
+                    <button type="submit" id="saveTargetSubmitBtn" class="btn fw-semibold" style="background-color: #FAF8F5; color: #443627;">
                         Save Target
                     </button>
                 </div>

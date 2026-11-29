@@ -6,16 +6,16 @@
                 <h5 class="modal-title fw-bold text-white" id="checkinsModalLabel">Check-ins Today</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-0" style="background-color: #F5F7DF;">
+            <div class="modal-body p-0" style="background-color: #FAF8F5;">
                 <div class="table-responsive">
                     <table class="table table-hover mb-0 align-middle">
                         <thead class="border-bottom" style="background-color: #443627; color: #ffffff;">
                             <tr>
-                                <th class="py-3 px-4 text-white" style="background-color: #443627; color: #ffffff;">Name</th>
-                                <th class="py-3 px-4 text-white" style="background-color: #443627; color: #ffffff;">Data</th>
+                                <th class="py-3 px-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;">Name</th>
+                                <th class="py-3 px-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;">Data</th>
                             </tr>
                         </thead>
-                        <tbody id="checkinsModalBody" style="background-color: #F5F7DF;">
+                        <tbody id="checkinsModalBody" style="background-color: #FAF8F5;">
                             @forelse($todayCheckIns ?? [] as $booking)
                                 @php
                                     $guestName = trim(($booking->guest->fname ?? 'Guest') . ' ' . ($booking->guest->lname ?? ''));
@@ -24,8 +24,8 @@
                                     $timeStr = $booking->check_in_datetime ? \App\Services\SystemFormatService::formatTime($booking->check_in_datetime) : '';
                                 @endphp
                                 <tr>
-                                    <td class="py-3 px-4 fw-semibold text-dark">{{ $guestName }}</td>
-                                    <td class="py-3 px-4 text-secondary">{{ $roomStr }}{{ $timeStr ? ' • ' . $timeStr : '' }}</td>
+                                    <td class="py-3 px-4 fw-semibold text-dark text-center align-middle">{{ $guestName }}</td>
+                                    <td class="py-3 px-4 text-secondary text-center align-middle">{{ $roomStr }}{{ $timeStr ? ' • ' . $timeStr : '' }}</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -37,7 +37,7 @@
                 </div>
             </div>
             <div class="modal-footer border-0 pt-2 pb-2" style="background-color: #443627;">
-                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #F5F7DF;" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #FAF8F5;" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -51,16 +51,16 @@
                 <h5 class="modal-title fw-bold text-white" id="checkoutsModalLabel">Check-outs Today</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-0" style="background-color: #F5F7DF;">
+            <div class="modal-body p-0" style="background-color: #FAF8F5;">
                 <div class="table-responsive">
                     <table class="table table-hover mb-0 align-middle">
                         <thead class="border-bottom" style="background-color: #443627; color: #ffffff;">
                             <tr>
-                                <th class="py-3 px-4 text-white" style="background-color: #443627; color: #ffffff;">Name</th>
-                                <th class="py-3 px-4 text-white" style="background-color: #443627; color: #ffffff;">Data</th>
+                                <th class="py-3 px-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;">Name</th>
+                                <th class="py-3 px-4 text-center align-middle text-white" style="background-color: #443627; color: #ffffff;">Data</th>
                             </tr>
                         </thead>
-                        <tbody id="checkoutsModalBody" style="background-color: #F5F7DF;">
+                        <tbody id="checkoutsModalBody" style="background-color: #FAF8F5;">
                             @forelse($todayCheckOuts ?? [] as $booking)
                                 @php
                                     $guestName = trim(($booking->guest->fname ?? 'Guest') . ' ' . ($booking->guest->lname ?? ''));
@@ -70,8 +70,8 @@
                                     $timeStr = $time ? \App\Services\SystemFormatService::formatTime($time) : '';
                                 @endphp
                                 <tr>
-                                    <td class="py-3 px-4 fw-semibold text-dark">{{ $guestName }}</td>
-                                    <td class="py-3 px-4 text-secondary">{{ $roomStr }}{{ $timeStr ? ' • ' . $timeStr : '' }}</td>
+                                    <td class="py-3 px-4 fw-semibold text-dark text-center align-middle">{{ $guestName }}</td>
+                                    <td class="py-3 px-4 text-secondary text-center align-middle">{{ $roomStr }}{{ $timeStr ? ' • ' . $timeStr : '' }}</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -83,7 +83,7 @@
                 </div>
             </div>
             <div class="modal-footer border-0 pt-2 pb-2" style="background-color: #443627;">
-                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #F5F7DF;" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #FAF8F5;" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

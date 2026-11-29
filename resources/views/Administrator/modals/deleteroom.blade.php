@@ -6,7 +6,7 @@
                 <h5 class="modal-title fw-bold text-white" id="deleteRoomModalLabel{{ $room->id }}">Delete Room</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-4 text-center" style="background-color: #F5F7DF;">
+            <div class="modal-body p-4 text-center" style="background-color: #FAF8F5;">
                 <p class="fs-6 mb-2 fw-semibold text-dark">
                     Are you sure you want to delete Room {{ str_pad($room->room_number ?? $room->id, 2, '0', STR_PAD_LEFT) }}?
                 </p>

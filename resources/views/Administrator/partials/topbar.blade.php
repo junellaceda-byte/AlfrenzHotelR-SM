@@ -2,42 +2,42 @@
 @php
     $displayAdminUsername = $adminUsername ?? ($adminUser->username ?? (session('admin_id') ? \App\Models\User::find(session('admin_id'))?->username : null) ?? \App\Models\User::first()?->username ?? session('user_id') ?? 'Administrator');
 @endphp
-<header class="bg-white border-bottom shadow-sm px-3 px-sm-4 py-3 d-flex justify-content-between align-items-center" style="background-color: #AEAC78 !important; border-bottom: 1px solid rgba(68, 54, 39, 0.15) !important;">
-    <div class="d-flex align-items-center gap-2">
+<header class="bg-white border-bottom shadow-sm px-2 px-sm-4 py-2 py-sm-3 d-flex justify-content-between align-items-center gap-2 admin-topbar" style="background-color: #6A4435 !important; border-bottom: 1px solid rgba(245, 247, 223, 0.2) !important;">
+    <div class="d-flex align-items-center gap-2 admin-topbar-left" style="min-width: 0; flex: 1 1 auto;">
         <!-- Hamburger Menu Button for mobile -->
-        <button class="btn border rounded shadow-sm d-md-none d-flex align-items-center justify-content-center p-2" 
+        <button class="btn border rounded shadow-sm d-md-none d-flex align-items-center justify-content-center p-2 flex-shrink-0" 
                 type="button" 
                 data-bs-toggle="offcanvas" 
                 data-bs-target="#sidebarMenu" 
                 aria-controls="sidebarMenu"
                 aria-label="Toggle navigation"
                 id="openSidebar"
-                style="width: 38px; height: 38px; background-color: #443627 !important; border-color: #443627 !important; color: #F5F7DF !important;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#F5F7DF" viewBox="0 0 16 16">
+                style="width: 38px; height: 38px; background-color: #443627 !important; border-color: #C47D65 !important; color: #FAF8F5 !important;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#FAF8F5" viewBox="0 0 16 16">
                 <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
             </svg>
         </button>
 
         <!-- Welcoming Greeting -->
-        <h4 class="mb-0 fw-bold text-dark text-truncate" style="font-size: clamp(1rem, 1.3vw, 1.45rem); letter-spacing: -0.01em; color: #443627 !important;">
+        <h4 class="mb-0 fw-bold text-dark text-truncate admin-topbar-greeting" style="font-size: clamp(0.95rem, 1.3vw, 1.45rem); letter-spacing: -0.01em; color: #FAF8F5 !important;">
             Good day, {{ $displayAdminUsername }}!
         </h4>
     </div>
 
     <!-- Header Action Buttons -->
-    <div class="d-flex align-items-center gap-2 gap-sm-3">
+    <div class="d-flex align-items-center gap-1 gap-sm-3 flex-shrink-0 admin-topbar-right">
         <!-- Date and Time (live, Manila time) -->
-        <div class="d-none d-sm-flex border px-3 py-2 rounded shadow-sm fw-bold small" style="background-color: #443627; border: 1px solid #443627; color: #F5F7DF;">
-            <span id="current-date" style="color: #F5F7DF;" data-format="{{ $dateFormat ?? 'M d, Y' }}">{{ \App\Services\SystemFormatService::formatDate(now()) }}</span>
+        <div class="d-none d-sm-flex border px-3 py-2 rounded shadow-sm fw-bold small text-nowrap" style="background-color: #443627; border: 1px solid #443627; color: #FAF8F5;">
+            <span id="current-date" style="color: #FAF8F5;" data-format="{{ $dateFormat ?? 'M d, Y' }}">{{ \App\Services\SystemFormatService::formatDate(now()) }}</span>
             <span id="liveDate" class="d-none">{{ \App\Services\SystemFormatService::formatDate(now()) }}</span>
         </div>
-        <div class="border px-2 px-sm-3 py-2 rounded shadow-sm fw-bold small" style="background-color: #443627; border: 1px solid #443627; color: #F5F7DF;">
-            <span id="current-time" style="color: #F5F7DF;" data-format="{{ $timeFormat ?? 'h:i A' }}">{{ \App\Services\SystemFormatService::formatTime(now()) }}</span>
+        <div class="border px-2 px-sm-3 py-1 py-sm-2 rounded shadow-sm fw-bold small text-nowrap admin-topbar-time" style="background-color: #443627; border: 1px solid #443627; color: #FAF8F5;">
+            <span id="current-time" style="color: #FAF8F5;" data-format="{{ $timeFormat ?? 'h:i A' }}">{{ \App\Services\SystemFormatService::formatTime(now()) }}</span>
             <span id="liveTime" class="d-none">{{ \App\Services\SystemFormatService::formatTime(now()) }}</span>
         </div>
 
         <!-- Admin Avatar -->
-        <div class="border rounded-circle shadow-sm fw-bold d-flex align-items-center justify-content-center bg-white flex-shrink-0" style="width: 38px; height: 38px; color: #6A4435; font-size: 0.95rem;" title="Administrator">
+        <div class="border rounded-circle shadow-sm fw-bold d-flex align-items-center justify-content-center bg-white flex-shrink-0 admin-topbar-avatar" style="width: 38px; height: 38px; color: #6A4435; font-size: 0.95rem;" title="Administrator">
             A
         </div>
     </div>

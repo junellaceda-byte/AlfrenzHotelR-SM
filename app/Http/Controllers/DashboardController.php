@@ -28,7 +28,7 @@ class DashboardController
 
         // Retrieves all rooms with active time ranges
         // and determines their status based on bookings and reservations
-        $rooms = Room::all()->map(function ($room) use ($now) {
+        $rooms = Room::all()->sortBy('room_number', SORT_NATURAL)->values()->map(function ($room) use ($now) {
             $timeRange = '00:00-23:59';
 
             // A stay happening right now (or checked in guest who has not checked out)

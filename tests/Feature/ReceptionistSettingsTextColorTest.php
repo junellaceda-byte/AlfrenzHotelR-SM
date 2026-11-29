@@ -37,8 +37,8 @@ class ReceptionistSettingsTextColorTest extends TestCase
 
         $response->assertOk();
 
-        // 1. Check that Beige Green #F2F6D0 backgrounds are present
-        $response->assertSee('background-color: #F2F6D0', false);
+        // 1. Check that Beige Green #FAF8F5 backgrounds are present
+        $response->assertSee('background-color: #FAF8F5', false);
 
         // 2. Check that text on Beige Green is styled with Black #000000
         $response->assertSee('color: #000000', false);

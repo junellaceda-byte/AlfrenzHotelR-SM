@@ -2,10 +2,10 @@
 @php
     $displayReceptionistUsername = $receptionistUsername ?? (session('staff_id') ? \App\Models\Staff::find(session('staff_id'))?->username : null) ?? session('staff_username') ?? 'Receptionist';
 @endphp
-<header class="bg-white border-bottom shadow-sm px-4 py-3 d-flex justify-content-between align-items-center" style="background-color: #995F2F !important; border-bottom: 1px solid rgba(68, 54, 39, 0.15) !important;">
+<header class="bg-white border-bottom shadow-sm px-4 py-3 d-flex justify-content-between align-items-center receptionist-topbar" style="background-color: #6A4435 !important; border-bottom: 1px solid rgba(245, 247, 223, 0.2) !important;">
     <div>
         <!-- Welcoming Greeting -->
-        <h4 class="mb-0 fw-bold text-dark" style="font-size: clamp(1.1rem, 1.3vw, 1.45rem); letter-spacing: -0.01em; color: #ffffff !important;">
+        <h4 class="mb-0 fw-bold text-dark" style="font-size: clamp(1.1rem, 1.3vw, 1.45rem); letter-spacing: -0.01em; color: #FAF8F5 !important;">
             Good day, {{ $displayReceptionistUsername }}!
         </h4>
     </div>
@@ -13,11 +13,11 @@
     <!-- Header Action Buttons -->
     <div class="d-flex align-items-center gap-2 gap-sm-3">
         <!-- Date and Time (live, Manila time) -->
-        <div class="px-3 py-2 rounded shadow-sm fw-bold small" style="background-color: #443627; border: 1px solid #443627; color: #F5F7DF;">
-            <span id="current-date" style="color: #F5F7DF;" data-format="{{ $dateFormat ?? 'M d, Y' }}">{{ \App\Services\SystemFormatService::formatDate(now()) }}</span>
+        <div class="px-3 py-2 rounded shadow-sm fw-bold small" style="background-color: #443627; border: 1px solid #443627; color: #FAF8F5;">
+            <span id="current-date" style="color: #FAF8F5;" data-format="{{ $dateFormat ?? 'M d, Y' }}">{{ \App\Services\SystemFormatService::formatDate(now()) }}</span>
         </div>
-        <div class="px-3 py-2 rounded shadow-sm fw-bold small" style="background-color: #443627; border: 1px solid #443627; color: #F5F7DF;">
-            <span id="current-time" style="color: #F5F7DF;" data-format="{{ $timeFormat ?? 'h:i A' }}">{{ \App\Services\SystemFormatService::formatTime(now()) }}</span>
+        <div class="px-3 py-2 rounded shadow-sm fw-bold small" style="background-color: #443627; border: 1px solid #443627; color: #FAF8F5;">
+            <span id="current-time" style="color: #FAF8F5;" data-format="{{ $timeFormat ?? 'h:i A' }}">{{ \App\Services\SystemFormatService::formatTime(now()) }}</span>
         </div>
         
         <!-- Notifications bell -->
@@ -41,12 +41,12 @@
         </div>
 
         <!-- Book Button: Opens Book Now Modal -->
-        <button type="button" class="btn btn-book-now fw-semibold px-3 py-2 text-uppercase text-white" style="font-size: 0.85rem; letter-spacing: 0.03em; background-color: #7b78da; border-color: #7b78da;" data-bs-toggle="modal" data-bs-target="#bookNowModal">
+        <button type="button" class="btn btn-book-now fw-semibold px-3 py-2 text-uppercase text-white" style="font-size: 0.85rem; letter-spacing: 0.03em; background-color: #B86B52; border-color: #C47D65;" data-bs-toggle="modal" data-bs-target="#bookNowModal">
             BOOK NOW
         </button>
 
         <!-- Add Amenities Button: Opens Amenities Modal -->
-        <button type="button" class="btn btn-dark fw-semibold px-3 py-2 text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.03em; background-color: #6A4435; border-color: #6A4435;" data-bs-toggle="modal" data-bs-target="#amenitiesModal">
+        <button type="button" class="btn btn-dark fw-semibold px-3 py-2 text-uppercase" style="font-size: 0.85rem; letter-spacing: 0.03em; background-color: #443627; border-color: #C47D65;" data-bs-toggle="modal" data-bs-target="#amenitiesModal">
             Add Amenities
         </button>
     </div>
@@ -281,7 +281,7 @@
                     <!-- Room Selection (Direct Selection) -->
                     <div class="mb-3">
                         <label class="form-label mb-2">Select Room(s)</label>
-                        <div id="bn_room_buttons" class="d-flex flex-wrap gap-2"></div>
+                        <div id="bn_room_buttons" class="bn-room-grid"></div>
                         <select class="d-none" id="bn_room_ids" name="room_ids[]" multiple></select>
                     </div>
 
@@ -376,6 +376,93 @@
         </div>
     </div>
 </div>
+
+<style>
+    /* Booking Process pop-up modal: Consistent grid layout for available room selections */
+    #bn_room_buttons,
+    .bn-room-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+        gap: 0.5rem;
+        width: 100%;
+    }
+    @media (max-width: 768px) {
+        #bn_room_buttons,
+        .bn-room-grid {
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        }
+    }
+    @media (max-width: 576px) {
+        #bn_room_buttons,
+        .bn-room-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    #bn_room_buttons > span,
+    .bn-room-grid > span {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 0.5rem 0;
+    }
+    .bn-room-btn {
+        border: 1px solid #734F46;
+        background: #fff;
+        color: #734F46;
+        border-radius: 6px;
+        padding: 0.45rem 0.5rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        width: 100%;
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: all 0.15s ease-in-out;
+    }
+    .bn-room-btn:hover {
+        background: #f7ede8;
+        color: #734F46;
+        border-color: #734F46;
+    }
+    .bn-room-btn.active {
+        background-color: #734F46 !important;
+        border-color: #734F46 !important;
+        color: #fff !important;
+        box-shadow: 0 2px 4px rgba(115, 79, 70, 0.25);
+    }
+    /* Highlight color of selected options in Booking Mode, Stay Type, Duration, and Payment Method */
+    #bookNowModal .btn-check:checked + .btn-outline-secondary,
+    #bookNowModal input[name="mode"]:checked + label,
+    #bookNowModal input[name="stay_type"]:checked + label,
+    #bookNowModal input[name="short_hours"]:checked + label,
+    #bookNowModal input[name="payment_method"]:checked + label,
+    #bookNowModal input[name="with_breakfast"]:checked + label {
+        background-color: #734F46 !important;
+        border-color: #734F46 !important;
+        color: #ffffff !important;
+    }
+    #bookNowModal .btn-check:checked + .btn-outline-secondary:hover,
+    #bookNowModal input[name="mode"]:checked + label:hover,
+    #bookNowModal input[name="stay_type"]:checked + label:hover,
+    #bookNowModal input[name="short_hours"]:checked + label:hover,
+    #bookNowModal input[name="payment_method"]:checked + label:hover,
+    #bookNowModal input[name="with_breakfast"]:checked + label:hover {
+        background-color: #5f413a !important;
+        border-color: #5f413a !important;
+        color: #ffffff !important;
+    }
+    #bookNowModal .btn-check:focus + .btn-outline-secondary,
+    #bookNowModal input[name="mode"]:focus + label,
+    #bookNowModal input[name="stay_type"]:focus + label,
+    #bookNowModal input[name="short_hours"]:focus + label,
+    #bookNowModal input[name="payment_method"]:focus + label,
+    #bookNowModal input[name="with_breakfast"]:focus + label {
+        box-shadow: 0 0 0 0.25rem rgba(115, 79, 70, 0.25) !important;
+    }
+</style>
 <!-- End of Topbar -->
 
 <script>

@@ -1,11 +1,46 @@
 /* =============================================
+   Account Management Separate Section Containers
+   ============================================= */
+.accman-page-container {
+    width: 100%;
+    min-width: 0;
+}
+
+.employees-section-card,
+#adminCredentialsSection {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.staff-table-wrapper {
+    background-color: #FAF8F5;
+    width: 100%;
+    min-width: 0;
+}
+
+.staff-table-wrapper .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =============================================
    Staff Table — Base (Desktop)
    ============================================= */
 .staff-table {
     width: 100%;
     font-size: 0.92rem;
     table-layout: auto;
-    background-color: #F5F7DF;
+    background-color: #FAF8F5;
+}
+
+.staff-table th,
+.staff-table thead th,
+.staff-table td,
+.staff-table tbody td {
+    text-align: center !important;
+    vertical-align: middle !important;
 }
 
 .staff-table th,
@@ -18,11 +53,7 @@
 }
 
 .staff-table tbody tr {
-    background-color: #F5F7DF;
-}
-
-.staff-table-wrapper {
-    background-color: #F5F7DF;
+    background-color: #FAF8F5;
 }
 
 /* Desktop column proportions (Username & Password removed from table) */
@@ -57,13 +88,41 @@
    ============================================= */
 @media (max-width: 767.98px) {
     .staff-table {
-        min-width: 620px;
+        min-width: 100% !important;
+        width: 100% !important;
+        table-layout: auto;
         font-size: 0.85rem;
     }
 
-    .col-staff-actions {
+    .col-staff-email,
+    .col-staff-gmail,
+    .col-staff-lastactive {
         display: none !important;
         width: 0 !important;
+    }
+
+    .col-staff-employee { width: 34%; min-width: 0; }
+    .col-staff-contact  { width: 32%; min-width: 0; }
+    .col-staff-status   { width: 20%; min-width: 0; }
+    .col-staff-actions {
+        display: table-column !important;
+        width: 14% !important;
+        min-width: 42px !important;
+    }
+
+    .staff-cell-contact {
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .btn-view-staff {
+        width: 30px;
+        height: 30px;
+        min-height: 30px !important;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 
     /* Tighten cell padding on mobile */
@@ -108,24 +167,30 @@
    ============================================= */
 @media (max-width: 575.98px) {
     .staff-table {
-        min-width: 560px;
-        font-size: 0.8rem;
+        min-width: 100% !important;
+        font-size: clamp(0.72rem, 2.5vw, 0.82rem);
     }
 
     .staff-table th,
     .staff-table td {
-        padding-left: 0.4rem !important;
-        padding-right: 0.4rem !important;
+        padding-left: 0.35rem !important;
+        padding-right: 0.35rem !important;
         padding-top: 0.4rem !important;
         padding-bottom: 0.4rem !important;
     }
 
     .staff-table th {
-        font-size: 0.75rem;
+        font-size: clamp(0.68rem, 2.3vw, 0.76rem);
     }
 
     .staff-table .badge {
         font-size: 0.68rem;
         padding: 0.25em 0.45em;
+    }
+
+    .btn-view-staff {
+        width: 28px;
+        height: 28px;
+        min-height: 28px !important;
     }
 }

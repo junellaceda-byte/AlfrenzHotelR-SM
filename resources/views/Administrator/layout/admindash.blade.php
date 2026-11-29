@@ -21,9 +21,9 @@
     <link href="{{ asset('css/Administrator/admin.css') }}" rel="stylesheet">
 </head>
 
-<body class="m-0 p-0 overflow-hidden" style="background-color: #F5F7DF; font-family: 'Inter', system-ui, -apple-system, sans-serif; height: 100vh;">
+<body class="m-0 p-0 overflow-hidden admin-body" style="background-color: #FAF8F5; font-family: 'Inter', system-ui, -apple-system, sans-serif; height: 100vh; height: 100dvh;">
 
-    <div class="container-fluid p-0 vh-100 overflow-hidden">
+    <div class="container-fluid p-0 vh-100 overflow-hidden admin-shell" style="height: 100vh; height: 100dvh;">
         <div class="row g-0 flex-nowrap h-100 w-100 m-0">
             <!-- Sidebar -->
             @include('Administrator.partials.sidebar')
@@ -34,7 +34,7 @@
                 @include('Administrator.partials.topbar')
 
                 <!-- Main Content Box -->
-                <main class="p-2.5 p-sm-3 p-xl-4 flex-grow-1 overflow-y-auto overflow-x-hidden admin-main-content" style="background-color: #fbedfb;">
+                <main class="p-2 p-sm-3 p-xl-4 flex-grow-1 overflow-y-auto overflow-x-hidden admin-main-content" style="background-color: #FAF8F5;">
                     @php
                         $section = request('section', 'overview');
                     @endphp

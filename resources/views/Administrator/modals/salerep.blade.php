@@ -9,7 +9,7 @@
                         <h5 class="modal-title fw-bold text-white mb-0" id="activityDetailsModalLabel">
                             Activity Log Details
                         </h5>
-                        <span class="badge rounded-pill border" id="modalActivityIdBadge" style="background-color: rgba(245, 247, 223, 0.15); color: #F5F7DF; border-color: rgba(245, 247, 223, 0.3) !important; font-size: 0.72rem;">
+                        <span class="badge rounded-pill border" id="modalActivityIdBadge" style="background-color: rgba(245, 247, 223, 0.15); color: #FAF8F5; border-color: rgba(245, 247, 223, 0.3) !important; font-size: 0.72rem;">
                             #—
                         </span>
                     </div>
@@ -21,7 +21,7 @@
             </div>
 
             <!-- Modal Body -->
-            <div class="modal-body p-3 p-md-4" style="background-color: #F5F7DF;">
+            <div class="modal-body p-3 p-md-4" style="background-color: #FAF8F5;">
                 <!-- Summary Strip: Type & Date/Time -->
                 <div class="p-3 rounded border bg-white mb-3 d-flex justify-content-between align-items-start align-items-sm-center flex-wrap gap-2">
                     <div>
@@ -98,7 +98,7 @@
 
             <!-- Modal Footer -->
             <div class="modal-footer border-0 pt-2 pb-2" style="background-color: #443627;">
-                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #F5F7DF;" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #FAF8F5;" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

@@ -22,7 +22,7 @@
     }
     .preview-box {
         background-color: #382c20;
-        border-left: 4px solid #F5F7DF;
+        border-left: 4px solid #FAF8F5;
     }
 
     /* ── Account Management notice ── */
@@ -66,7 +66,7 @@
         font-size: clamp(0.72rem, 2.2vw, 0.85rem);
         padding: clamp(0.4rem, 1.5vw, 0.5rem) clamp(0.75rem, 3vw, 1.25rem);
         background-color: rgba(245, 247, 223, 0.15);
-        color: #F5F7DF;
+        color: #FAF8F5;
         border-color: rgba(245, 247, 223, 0.3) !important;
         margin-top: auto;
         flex-shrink: 0;
@@ -75,14 +75,14 @@
     .accman-notice-btn:hover,
     .accman-notice-btn:focus {
         background-color: rgba(245, 247, 223, 0.25);
-        color: #F5F7DF;
+        color: #FAF8F5;
     }
 </style>
 
-<div class="card p-4 border-0 rounded shadow-sm" style="background-color: #443627; color: #ffffff;">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+<div class="card p-3 p-sm-4 border-0 rounded shadow-sm" style="background-color: #443627; color: #ffffff;">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h5 class="fw-bold mb-0 text-white">System Settings</h5>
-        <span class="badge border fw-semibold" style="background-color: rgba(245, 247, 223, 0.15); color: #F5F7DF; border-color: rgba(245, 247, 223, 0.3) !important;">Administrator Portal</span>
+        <span class="badge border fw-semibold" style="background-color: rgba(245, 247, 223, 0.15); color: #FAF8F5; border-color: rgba(245, 247, 223, 0.3) !important;">Administrator Portal</span>
     </div>
 
     @if (session('success'))
@@ -113,7 +113,7 @@
             </div>
             <div class="accman-notice-text">
                 <strong class="d-block text-white">Administrator Credentials Management</strong>
-                <span class="small" style="color: #F5F7DF; opacity: 0.85;">Administrator username and password credentials are now managed in <strong>Account Management</strong>, positioned immediately after Receptionist Credentials.</span>
+                <span class="small" style="color: #FAF8F5; opacity: 0.85;">Administrator username and password credentials are now managed in <strong>Account Management</strong>, positioned immediately after Receptionist Credentials.</span>
             </div>
         </div>
         <a href="{{ url('/admindashboard?section=accman#adminCredentialsSection') }}" class="btn btn-sm fw-semibold accman-notice-btn border">
@@ -128,24 +128,24 @@
 
         <div class="mb-4">
             <h6 class="fw-bold section-heading mb-2">Timestamp Display Format</h6>
-            <p class="small mb-3" style="color: #F5F7DF; opacity: 0.85;">
+            <p class="small mb-3" style="color: #FAF8F5; opacity: 0.85;">
                 Configure how dates and times are displayed throughout the entire system. Changes are saved to the database and consistently applied across both Administrator and Receptionist dashboards, booking records, payment records, Activity Logs, and notifications.
             </p>
 
             <!-- Format Mode Selector: 12-Hour vs 24-Hour -->
             <div class="mb-4 p-3 rounded border" style="background-color: #382c20; border-color: rgba(245, 247, 223, 0.2) !important;">
-                <label class="form-label fw-bold small text-uppercase mb-2" style="color: #F5F7DF; opacity: 0.8;">Time Display Mode</label>
+                <label class="form-label fw-bold small text-uppercase mb-2" style="color: #FAF8F5; opacity: 0.8;">Time Display Mode</label>
                 <div class="d-flex gap-4 flex-wrap">
                     <div class="form-check">
                         <input class="form-check-input" type="radio" name="time_mode_radio" id="mode_12hour" value="12" {{ (!$is24Hour) ? 'checked' : '' }}>
                         <label class="form-check-label fw-semibold text-white" for="mode_12hour">
-                            12-Hour Format (AM/PM) <span class="fw-normal" style="color: #F5F7DF; opacity: 0.75;">(e.g. 02:30 PM)</span>
+                            12-Hour Format (AM/PM) <span class="fw-normal" style="color: #FAF8F5; opacity: 0.75;">(e.g. 02:30 PM)</span>
                         </label>
                     </div>
                     <div class="form-check">
                         <input class="form-check-input" type="radio" name="time_mode_radio" id="mode_24hour" value="24" {{ ($is24Hour) ? 'checked' : '' }}>
                         <label class="form-check-label fw-semibold text-white" for="mode_24hour">
-                            24-Hour Format <span class="fw-normal" style="color: #F5F7DF; opacity: 0.75;">(e.g. 14:30)</span>
+                            24-Hour Format <span class="fw-normal" style="color: #FAF8F5; opacity: 0.75;">(e.g. 14:30)</span>
                         </label>
                     </div>
                 </div>
@@ -153,7 +153,7 @@
 
             <div class="row g-3 mb-4">
                 <div class="col-md-6">
-                    <label for="date_format" class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Date Format</label>
+                    <label for="date_format" class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Date Format</label>
                     <select class="form-select" id="date_format" name="date_format">
                         <option value="M d, Y" data-preview="Nov 20, 2026" {{ ($dateFormat ?? 'M d, Y') === 'M d, Y' ? 'selected' : '' }}>
                             Nov 20, 2026 (M d, Y)
@@ -174,7 +174,7 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label for="time_format" class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Time Format Option</label>
+                    <label for="time_format" class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Time Format Option</label>
                     <select class="form-select" id="time_format" name="time_format">
                         <!-- 12-Hour Group -->
                         <optgroup label="12-Hour Format (AM/PM)" id="optgroup_12h">
@@ -199,10 +199,10 @@
             </div>
 
             <!-- Live Manila Timestamp Preview Box matching Receptionist -->
-            <div class="p-3 rounded mb-4 border" style="background-color: #382c20; border-left: 4px solid #F5F7DF !important; border-color: rgba(245, 247, 223, 0.2);">
-                <div class="d-flex justify-content-between align-items-center">
+            <div class="p-3 rounded mb-4 border" style="background-color: #382c20; border-left: 4px solid #FAF8F5 !important; border-color: rgba(245, 247, 223, 0.2);">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <div>
-                        <small class="d-block fw-semibold text-uppercase" style="font-size: 0.75rem; color: #F5F7DF; opacity: 0.8;">Live Manila Timestamp Preview</small>
+                        <small class="d-block fw-semibold text-uppercase" style="font-size: 0.75rem; color: #FAF8F5; opacity: 0.8;">Live Manila Timestamp Preview</small>
                         <span id="timestamp_preview" class="fw-bold fs-5 text-white">Nov 20, 2026 11:25 AM</span>
                     </div>
                     <span class="badge border" style="background-color: rgba(245, 247, 223, 0.15); color: #f4f6e2; border-color: rgba(245, 247, 223, 0.3);">Asia/Manila (GMT+8)</span>
@@ -210,7 +210,7 @@
             </div>
 
             <div class="d-flex justify-content-end">
-                <button type="submit" class="btn px-4 fw-semibold border" style="background-color: #F5F7DF; color: #443627; border-color: #F5F7DF;">Save Settings</button>
+                <button type="submit" class="btn px-4 fw-semibold border" style="background-color: #FAF8F5; color: #443627; border-color: #FAF8F5;">Save Settings</button>
             </div>
         </div>
     </form>

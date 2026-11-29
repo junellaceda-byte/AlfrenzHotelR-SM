@@ -12,7 +12,7 @@
                 <!-- Laravel method spoofing for PUT request -->
                 @method('PUT')
                 
-                <div class="modal-body p-4" style="background-color: #F5F7DF;">
+                <div class="modal-body p-4" style="background-color: #FAF8F5;">
                     <!-- Current & Replacement Amenity Image Upload -->
                     <div class="mb-3">
                         <label class="form-label fw-bold small mb-1" style="color: #443627;">Amenity Image</label>
@@ -56,7 +56,7 @@
                 </div>
                 <div class="modal-footer border-0" style="background-color: #443627;">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn fw-bold" style="background-color: #F5F7DF; color: #443627;">Update Amenity</button>
+                    <button type="submit" class="btn fw-bold" style="background-color: #FAF8F5; color: #443627;">Update Amenity</button>
                 </div>
             </form>
         </div>

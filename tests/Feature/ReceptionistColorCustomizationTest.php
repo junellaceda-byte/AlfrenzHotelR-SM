@@ -44,18 +44,20 @@ class ReceptionistColorCustomizationTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Header Background: White class and visible #AEAC78 background
-        $response->assertSee('bg-white', false);
-        $response->assertSee('background-color: #AEAC78', false);
+        // Header Background: Vintage Brown #6A4435
+        $response->assertSee('background-color: #6A4435', false);
+
+        // Book Now accent button: Light Brown #B86B52
+        $response->assertSee('background-color: #B86B52', false);
 
         // Timestamp container: Vintage Brown #443627
         $response->assertSee('background-color: #443627', false);
 
-        // Date and Time Text: Beige #F5F7DF
-        $response->assertSee('color: #F5F7DF', false);
+        // Date and Time Text: Beige #FAF8F5
+        $response->assertSee('color: #FAF8F5', false);
 
-        // Main body background: Beige #F5F7DF
-        $response->assertSee('background-color: #F5F7DF', false);
+        // Main body background: Beige #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
     }
 
     /**
@@ -180,7 +182,7 @@ class ReceptionistColorCustomizationTest extends TestCase
 
         // Header: #443627
         $response->assertSee('background-color: #443627', false);
-        // Body: #F5F7DF
-        $response->assertSee('background-color: #F5F7DF', false);
+        // Body: #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
     }
 }

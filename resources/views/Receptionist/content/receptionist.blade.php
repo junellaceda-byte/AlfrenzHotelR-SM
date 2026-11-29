@@ -78,7 +78,7 @@
 
         <!-- Notifications Panel (Right) -->
         <div class="col-12 col-xl-5 col-xxl-4">
-            <div class="notifications-panel p-0 h-100 shadow-sm justify-content-between overflow-hidden" style="background-color: #F5F7DF; border: 1px solid rgba(68, 54, 39, 0.2);">
+            <div class="notifications-panel p-0 h-100 shadow-sm justify-content-between overflow-hidden" style="background-color: #FAF8F5; border: 1px solid rgba(68, 54, 39, 0.2);">
                 <div>
                     <!-- Notification Header -->
                     <div class="d-flex justify-content-between align-items-center p-3" style="background-color: #443627; color: #ffffff;">
@@ -89,7 +89,7 @@
                         <small class="text-white-50 fst-italic" style="font-size: 0.72rem; font-style: italic;">(30 minute alert due of guests check-out time)</small>
                     </div>
                     <!-- Notification List -->
-                    <div class="p-3" id="notificationList" style="background-color: #F2F6D0;">
+                    <div class="p-3" id="notificationList" style="background-color: #FAF8F5;">
                         @forelse($dueGuests->take(2) as $guest)
                             <div class="d-flex align-items-start gap-2 py-2 border-bottom small">
                                 <span class="fw-bold">&rarr;</span>
@@ -110,7 +110,7 @@
                 </div>
 
                 <div class="text-end p-2 px-3" style="background-color: #443627;">
-                    <a href="#" class="see-more-link fw-bold text-decoration-none" style="color: #F5F7DF;" data-bs-toggle="modal" data-bs-target="#allDueRoomsModal">
+                    <a href="#" class="see-more-link fw-bold text-decoration-none" style="color: #FAF8F5;" data-bs-toggle="modal" data-bs-target="#allDueRoomsModal">
                         SEE MORE &rarr;
                     </a>
                 </div>
@@ -244,7 +244,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <!-- Notification List -->
-            <div class="modal-body p-4" style="background-color: #F5F7DF;">
+            <div class="modal-body p-4" style="background-color: #FAF8F5;">
                 @forelse($dueGuests as $guest)
                     <div class="d-flex align-items-start gap-2 py-2 border-bottom small">
                         <span class="fw-bold">&rarr;</span>
@@ -266,7 +266,7 @@
                 @endforelse
             </div>
             <div class="modal-footer border-0 pt-2 pb-2" style="background-color: #443627;">
-                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #F5F7DF;" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-link text-decoration-none p-0 fw-semibold" style="color: #FAF8F5;" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

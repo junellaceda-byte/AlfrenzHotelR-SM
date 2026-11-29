@@ -1,13 +1,16 @@
 .highlight-pink-flat {
-    background-color: #bfdcec;
-    border: 1px solid #52585b;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    background-color: #FAF8F5;
+    border: 1px solid #D6B8AA;
+    box-shadow: 0 4px 10px rgba(68, 54, 39, 0.06);
 }
 
-
+.highlight-blue-3d {
+    background-color: #6A4435;
+    border: 1px solid #C47D65;
+}
 
 .highlight-blue-3d:hover {
-    background-color: #3d6a85 !important;
+    background-color: #443627 !important;
 }
 
 /* ========================================================
@@ -18,6 +21,38 @@
 .highlight-pink-flat,
 .highlight-blue-3d {
     transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.overview-kpi-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.overview-kpi-title {
+    font-size: clamp(0.74rem, 1.15vw, 1rem) !important;
+    line-height: 1.2;
+    white-space: normal;
+    word-break: break-word;
+    font-weight: 600;
+}
+
+.overview-kpi-value {
+    font-size: clamp(0.95rem, 1.8vw, 1.5rem) !important;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.overview-kpi-sub {
+    font-size: clamp(0.68rem, 0.95vw, 0.9rem) !important;
+    line-height: 1.2;
+}
+
+.overview-kpi-icon {
+    width: clamp(28px, 4.2vw, 48px) !important;
+    height: clamp(28px, 4.2vw, 48px) !important;
+    object-fit: contain;
 }
 
 
@@ -47,8 +82,12 @@
         padding: 0.25rem 0.5rem !important;
     }
 
+    .overview-revenue-chart-wrap {
+        height: 245px !important;
+    }
+
     #revenueChart {
-        max-height: 260px !important;
+        max-height: 245px !important;
     }
 
     #bookingSourceChart {
@@ -56,7 +95,35 @@
     }
 }
 
+@media (max-width: 399.98px) {
+    .overview-kpi-card {
+        padding: 0.55rem 0.6rem !important;
+    }
+
+    .overview-kpi-title {
+        font-size: 0.7rem !important;
+        line-height: 1.15;
+    }
+
+    .overview-kpi-value {
+        font-size: clamp(0.84rem, 3.8vw, 1rem) !important;
+    }
+
+    .overview-kpi-sub {
+        font-size: 0.68rem !important;
+    }
+
+    .overview-kpi-icon {
+        width: 26px !important;
+        height: 26px !important;
+    }
+}
+
 @media (min-width: 576px) and (max-width: 991.98px) {
+    .overview-revenue-chart-wrap {
+        height: 300px !important;
+    }
+
     #revenueChart {
         max-height: 300px !important;
     }
@@ -64,4 +131,24 @@
     #bookingSourceChart {
         max-height: 230px !important;
     }
+}
+
+/* ========================================================
+   NOTIFICATIONS BOX BORDER RADIUS STANDARDIZATION
+   ======================================================== */
+.admin-notifications-card {
+    border-radius: var(--radius-card, 12px) !important;
+    overflow: hidden !important;
+}
+
+.admin-notifications-card .admin-notifications-header,
+.admin-notifications-card .card-header {
+    border-top-left-radius: var(--radius-card, 12px) !important;
+    border-top-right-radius: var(--radius-card, 12px) !important;
+}
+
+.admin-notifications-card .admin-notifications-footer,
+.admin-notifications-card .card-footer {
+    border-bottom-left-radius: var(--radius-card, 12px) !important;
+    border-bottom-right-radius: var(--radius-card, 12px) !important;
 }

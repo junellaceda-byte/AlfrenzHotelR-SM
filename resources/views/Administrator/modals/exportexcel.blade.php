@@ -120,7 +120,7 @@
                     --}}
 
                     <!-- Live Excel Table Preview (Vintage Brown & Beige System Palette) -->
-                    <div class="border rounded p-3" id="excelPreviewContainer" style="background-color: #F5F7DF; border-color: rgba(68, 54, 39, 0.25) !important;">
+                    <div class="border rounded p-3" id="excelPreviewContainer" style="background-color: #FAF8F5; border-color: rgba(68, 54, 39, 0.25) !important;">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="small fw-bold text-uppercase" style="color: #443627;">Excel Report Styling Preview</span>
                             <small class="fst-italic" style="color: #6A4435;">Vintage Brown &amp; Beige Theme (Applied Automatically)</small>
@@ -134,33 +134,33 @@
                                             1. KEY FINANCIAL PERFORMANCE METRICS
                                         </th>
                                     </tr>
-                                    <tr id="prevHeaderRow" style="background-color: #443627; color: #F5F7DF;">
-                                        <th class="p-2 text-start" style="color: inherit;">Metric Description</th>
-                                        <th class="p-2 text-center" style="color: inherit;">Category</th>
-                                        <th class="p-2 text-end" style="color: inherit;">Value / Amount (PHP)</th>
-                                        <th class="p-2 text-end" style="color: inherit;">Share (%)</th>
+                                    <tr id="prevHeaderRow" style="background-color: #443627; color: #FAF8F5;">
+                                        <th class="p-2 text-center align-middle" style="color: inherit;">Metric Description</th>
+                                        <th class="p-2 text-center align-middle" style="color: inherit;">Category</th>
+                                        <th class="p-2 text-center align-middle" style="color: inherit;">Value / Amount (PHP)</th>
+                                        <th class="p-2 text-center align-middle" style="color: inherit;">Share (%)</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr id="prevRow1" style="background-color: #ffffff; color: #2C221A;">
-                                        <td class="p-2">Base Room Charges</td>
-                                        <td class="p-2 text-center">Accommodation</td>
-                                        <td class="p-2 text-end font-monospace">₱108,500.00</td>
-                                        <td class="p-2 text-end">87.1%</td>
+                                        <td class="p-2 text-center align-middle">Base Room Charges</td>
+                                        <td class="p-2 text-center align-middle">Accommodation</td>
+                                        <td class="p-2 text-center align-middle font-monospace">₱108,500.00</td>
+                                        <td class="p-2 text-center align-middle">87.1%</td>
                                     </tr>
-                                    <tr id="prevRow2" style="background-color: #F5F7DF; color: #2C221A;">
-                                        <td class="p-2">Extra Charges &amp; Add-ons</td>
-                                        <td class="p-2 text-center">Amenities</td>
-                                        <td class="p-2 text-end font-monospace">₱16,000.00</td>
-                                        <td class="p-2 text-end">12.9%</td>
+                                    <tr id="prevRow2" style="background-color: #FAF8F5; color: #2C221A;">
+                                        <td class="p-2 text-center align-middle">Extra Charges &amp; Add-ons</td>
+                                        <td class="p-2 text-center align-middle">Amenities</td>
+                                        <td class="p-2 text-center align-middle font-monospace">₱16,000.00</td>
+                                        <td class="p-2 text-center align-middle">12.9%</td>
                                     </tr>
                                 </tbody>
                                 <tfoot>
-                                    <tr id="prevTotalRow" style="border-top: 2px solid #443627; font-weight: bold; background-color: #EFEABB;">
-                                        <td class="p-2" id="prevTotalLabel" style="color: #443627;">Total Gross Revenue</td>
-                                        <td class="p-2 text-center" style="color: #443627;">Settled</td>
-                                        <td class="p-2 text-end font-monospace" id="prevTotalValue" style="color: #443627;">₱124,500.00</td>
-                                        <td class="p-2 text-end" style="color: #443627;">100.0%</td>
+                                    <tr id="prevTotalRow" style="border-top: 2px solid #443627; font-weight: bold; background-color: #F4EFEA;">
+                                        <td class="p-2 text-center align-middle" id="prevTotalLabel" style="color: #443627;">Total Gross Revenue</td>
+                                        <td class="p-2 text-center align-middle" style="color: #443627;">Settled</td>
+                                        <td class="p-2 text-center align-middle font-monospace" id="prevTotalValue" style="color: #443627;">₱124,500.00</td>
+                                        <td class="p-2 text-center align-middle" style="color: #443627;">100.0%</td>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -177,10 +177,10 @@
                 </div>
 
                 <div class="modal-footer border-0 py-2 px-3 d-flex justify-content-between align-items-center" style="background-color: #443627;">
-                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-bs-dismiss="modal" style="color: #F5F7DF;">
+                    <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-3" data-bs-dismiss="modal" style="color: #FAF8F5;">
                         Cancel
                     </button>
-                    <button type="submit" id="confirmDownloadExcelBtn" class="btn btn-sm fw-bold px-4 py-2 d-inline-flex align-items-center gap-2" style="background-color: #F5F7DF; color: #443627; border-color: #F5F7DF;">
+                    <button type="submit" id="confirmDownloadExcelBtn" class="btn btn-sm fw-bold px-4 py-2 d-inline-flex align-items-center gap-2" style="background-color: #FAF8F5; color: #443627; border-color: #FAF8F5;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#443627" viewBox="0 0 16 16">
                             <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
                             <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>

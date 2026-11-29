@@ -31,7 +31,7 @@
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="fw-bold mb-0 text-white">System Settings</h5>
-            <span class="badge border fw-semibold" style="background-color: rgba(245, 247, 223, 0.15); color: #F5F7DF; border-color: rgba(245, 247, 223, 0.3) !important;">Receptionist Portal</span>
+            <span class="badge border fw-semibold" style="background-color: rgba(245, 247, 223, 0.15); color: #FAF8F5; border-color: rgba(245, 247, 223, 0.3) !important;">Receptionist Portal</span>
         </div>
 
         @if (session('success'))
@@ -45,36 +45,36 @@
         <h6 class="fw-bold mb-3 pb-2 text-white" style="border-bottom: 1px solid rgba(245, 247, 223, 0.2);">Receptionist Account Profile</h6>
         <div class="row g-3 mb-4">
             <div class="col-md-3">
-                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Staff Member</label>
-                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Staff Member</label>
+                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
                     {{ $staff ? trim($staff->first_name . ' ' . $staff->last_name) : (session('staff_name') ?? 'Receptionist Staff') }}
                 </div>
             </div>
 
             <div class="col-md-3">
-                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Username</label>
-                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Username</label>
+                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
                     {{ '@' . ($staff->username ?? session('staff_username') ?? 'staff') }}
                 </div>
             </div>
 
             <div class="col-md-3">
-                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Email / Gmail</label>
-                <div class="p-2.5 px-3 rounded border" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Email / Gmail</label>
+                <div class="p-2.5 px-3 rounded border" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
                     {{ $staff->email ?? $staff->gmail ?? 'N/A' }}
                 </div>
             </div>
 
             <div class="col-md-3">
-                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Contact Number</label>
-                <div class="p-2.5 px-3 rounded border" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Contact Number</label>
+                <div class="p-2.5 px-3 rounded border" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
                     {{ $staff->contact_number ?? 'N/A' }}
                 </div>
             </div>
         </div>
 
         <!-- Receptionist Warning Banner -->
-        <!-- <div class="p-3 rounded border mb-4" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+        <!-- <div class="p-3 rounded border mb-4" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
             <div class="d-flex align-items-center gap-2 small" style="color: #000000;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#000000" viewBox="0 0 16 16">
                     <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
@@ -88,8 +88,8 @@
         <h6 class="fw-bold mb-3 pb-2 text-white" style="border-bottom: 1px solid rgba(245, 247, 223, 0.2);">Time Display Format</h6>
         <div class="row g-3 mb-3">
             <div class="col-md-4">
-                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Time Format Mode</label>
-                <div class="p-2.5 px-3 rounded border" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Time Format Mode</label>
+                <div class="p-2.5 px-3 rounded border" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
                     <span id="receptionist_time_mode_badge" class="badge bg-secondary text-white me-2">
                         {{ \App\Services\SystemFormatService::is24Hour() ? '24-Hour' : '12-Hour (AM/PM)' }}
                     </span>
@@ -101,8 +101,8 @@
             </div>
             <!-- Active Time format -->
             <div class="col-md-4">
-                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Active Time Format</label>
-                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Active Time Format</label>
+                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
                     {{-- Original: <code style="color: #000000;">{{ $timeFormat ?? \App\Services\SystemFormatService::timeFormat() }}</code> --}}
                     <code id="receptionist_active_time_format" style="color: #000000;">{{ \App\Services\SystemFormatService::displayTimeFormat($timeFormat ?? null) }}</code>
                     <span id="receptionist_active_time_sample" class="ms-2 small" style="color: #000000;">({{ \App\Services\SystemFormatService::formatTime(now()) }})</span>
@@ -110,8 +110,8 @@
             </div>
             <!-- Active Date format -->
             <div class="col-md-4">
-                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #F5F7DF; opacity: 0.8;">Active Date Format</label>
-                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #F2F6D0; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
+                <label class="form-label small fw-bold text-uppercase mb-1" style="color: #FAF8F5; opacity: 0.8;">Active Date Format</label>
+                <div class="p-2.5 px-3 rounded border fw-semibold" style="background-color: #FAF8F5; border-color: rgba(245, 247, 223, 0.2) !important; color: #000000;">
                     {{-- Original: <code style="color: #000000;">{{ $dateFormat ?? \App\Services\SystemFormatService::dateFormat() }}</code> --}}
                     <code id="receptionist_active_date_format" style="color: #000000;">{{ \App\Services\SystemFormatService::displayDateFormat($dateFormat ?? null) }}</code>
                     <span id="receptionist_active_date_sample" class="ms-2 small" style="color: #000000;">({{ \App\Services\SystemFormatService::formatDate(now()) }})</span>
@@ -120,24 +120,24 @@
         </div>
 
         <!-- Live Manila Timestamp Preview Box -->
-        <div class="p-3 rounded mb-3 border" style="background-color: #382c20; border-left: 4px solid #F5F7DF !important; border-color: rgba(245, 247, 223, 0.2);">
+        <div class="p-3 rounded mb-3 border" style="background-color: #382c20; border-left: 4px solid #FAF8F5 !important; border-color: rgba(245, 247, 223, 0.2);">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div>
-                    <small class="d-block fw-semibold text-uppercase" style="font-size: 0.75rem; color: #F5F7DF; opacity: 0.8;">Current Live Manila Timestamp</small>
+                    <small class="d-block fw-semibold text-uppercase" style="font-size: 0.75rem; color: #FAF8F5; opacity: 0.8;">Current Live Manila Timestamp</small>
                     <span id="receptionist_live_timestamp" class="fw-bold fs-5 text-white">
                         {{ \App\Services\SystemFormatService::formatDateTime(now()) }}
                     </span>
                 </div>
                 <!-- <div class="d-flex align-items-center gap-2">
                     <span class="spinner-grow spinner-grow-sm text-success" role="status" aria-hidden="true"></span>
-                    <span class="small" style="color: #F5F7DF;">Synchronized Live Clock (Asia/Manila)</span>
+                    <span class="small" style="color: #FAF8F5;">Synchronized Live Clock (Asia/Manila)</span>
                 </div> -->
             </div>
         </div>
 
         <!-- Applicable Coverage Info -->
         <div class="p-3 rounded border" style="background-color: #382c20; border-color: rgba(245, 247, 223, 0.2) !important;">
-            <div class="row g-2 small" style="color: #F5F7DF;">
+            <div class="row g-2 small" style="color: #FAF8F5;">
                 <div class="col-md-6 d-flex align-items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#2BAB2B" viewBox="0 0 16 16">
                         <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l2.57 2.57 5.902-5.924z"/>

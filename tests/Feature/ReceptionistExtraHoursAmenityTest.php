@@ -81,6 +81,7 @@ class ReceptionistExtraHoursAmenityTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('ADD EXTRA HOURS');
         $response->assertSee('btn-add-extra-hours');
+        $response->assertSee('icons/add-time.svg');
         $response->assertSee('aeh_btn_minus');
         $response->assertSee('aeh_btn_plus');
         $response->assertSee('150');

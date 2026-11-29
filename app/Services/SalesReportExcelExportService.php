@@ -221,10 +221,13 @@ class SalesReportExcelExportService
                     })->count();
                 $bOccRate = $totalHotelRooms > 0 ? min(100, round(($bOccCount / $totalHotelRooms) * 100)) : 0;
 
+                $breakdown = $this->collectIntervalBreakdown($bStart, $bEnd);
                 $occupancyRows[] = [
                     'period' => $label,
                     'occupancy_rate' => $bOccRate,
                     'revenue' => $bRev,
+                    'room_charges' => $breakdown['room_charges'],
+                    'extra_charges' => $breakdown['extra_charges'],
                 ];
             }
         } elseif ($timeframe === 'weekly') {
@@ -248,10 +251,13 @@ class SalesReportExcelExportService
                     })->count();
                 $dOccRate = $totalHotelRooms > 0 ? min(100, round(($dOccCount / $totalHotelRooms) * 100)) : 0;
 
+                $breakdown = $this->collectIntervalBreakdown($dayStart, $dayEnd);
                 $occupancyRows[] = [
                     'period' => $dayStart->format('l (M j)'),
                     'occupancy_rate' => $dOccRate,
                     'revenue' => $dRev,
+                    'room_charges' => $breakdown['room_charges'],
+                    'extra_charges' => $breakdown['extra_charges'],
                 ];
             }
         } elseif ($timeframe === 'yearly') {
@@ -272,10 +278,13 @@ class SalesReportExcelExportService
                 $yCapacity = $totalHotelRooms * 365;
                 $yOcc = $yCapacity > 0 ? min(100, round((Booking::where('status', '!=', 'cancelled')->whereBetween('created_at', [$yStart, $yEnd])->count() * 2 / $yCapacity) * 100)) : 0;
 
+                $breakdown = $this->collectIntervalBreakdown($yStart, $yEnd);
                 $occupancyRows[] = [
                     'period' => (string) $y,
                     'occupancy_rate' => $yOcc,
                     'revenue' => $yRev,
+                    'room_charges' => $breakdown['room_charges'],
+                    'extra_charges' => $breakdown['extra_charges'],
                 ];
             }
         } elseif ($timeframe === 'monthly') {
@@ -297,10 +306,13 @@ class SalesReportExcelExportService
                 $mCap = $totalHotelRooms * $mStart->daysInMonth;
                 $mOcc = $mCap > 0 ? min(100, round(($mOccupied / $mCap) * 100)) : 0;
 
+                $breakdown = $this->collectIntervalBreakdown($mStart, $mEnd);
                 $occupancyRows[] = [
                     'period' => $mStart->format('F'),
                     'occupancy_rate' => $mOcc,
                     'revenue' => $mRev,
+                    'room_charges' => $breakdown['room_charges'],
+                    'extra_charges' => $breakdown['extra_charges'],
                 ];
             }
         } else {
@@ -326,10 +338,13 @@ class SalesReportExcelExportService
                 $daysInSpan = max(1, $wStart->diffInDays($wEnd) + 1);
                 $occRate = ($totalHotelRooms * $daysInSpan) > 0 ? min(100, round(($wOcc / ($totalHotelRooms * $daysInSpan)) * 100)) : 0;
 
+                $breakdown = $this->collectIntervalBreakdown($wStart, $wEnd);
                 $occupancyRows[] = [
                     'period' => 'Week '.$w.' ('.$wStart->format('M j').' – '.$wEnd->format('M j').')',
                     'occupancy_rate' => $occRate,
                     'revenue' => $wRev,
+                    'room_charges' => $breakdown['room_charges'],
+                    'extra_charges' => $breakdown['extra_charges'],
                 ];
             }
         }
@@ -402,6 +417,7 @@ class SalesReportExcelExportService
 
             return [
                 'invoice_id' => $inv->id,
+                'invoice_number' => $inv->invoice_number ?: ('INV-'.str_pad((string) $inv->id, 5, '0', STR_PAD_LEFT)),
                 'guest_name' => $guestName,
                 'rooms' => $roomStr,
                 'nights' => (int) ($booking?->nights ?: 1),
@@ -485,6 +501,32 @@ class SalesReportExcelExportService
     }
 
     /**
+     * Collect room charges and extra charges for a given date/time interval.
+     *
+     * @return array{room_charges: float, extra_charges: float}
+     */
+    private function collectIntervalBreakdown(Carbon $start, Carbon $end): array
+    {
+        $invoices = Invoice::where('status', 'paid')
+            ->where(function ($q) use ($start, $end) {
+                $q->whereBetween('updated_at', [$start, $end])
+                    ->orWhereHas('paymentLogs', function ($plQ) use ($start, $end) {
+                        $plQ->where('status', 'successful')
+                            ->where(function ($inner) use ($start, $end) {
+                                $inner->whereBetween('paid_at', [$start, $end])
+                                    ->orWhereBetween('created_at', [$start, $end]);
+                            });
+                    });
+            })
+            ->get();
+
+        return [
+            'room_charges' => round((float) $invoices->sum('room_charges'), 2),
+            'extra_charges' => round((float) $invoices->sum('extra_charges_total'), 2),
+        ];
+    }
+
+    /**
      * Generate the OpenXML .xlsx file archive with custom color themes.
      *
      * @param  array<string, mixed>  $data
@@ -501,10 +543,10 @@ class SalesReportExcelExportService
         // $rowBg = $this->sanitizeColor($colors['row_bg'] ?? '#F8F9FA', 'F8F9FA');
         // $summaryColor = $this->sanitizeColor($colors['summary_color'] ?? '#2E7D32', '2E7D32');
         $headerBg = $this->sanitizeColor($colors['header_bg'] ?? '#443627', '443627');
-        $headerText = $this->sanitizeColor($colors['header_text'] ?? '#F5F7DF', 'F5F7DF');
+        $headerText = $this->sanitizeColor($colors['header_text'] ?? '#FAF8F5', 'FAF8F5');
         $bodyText = $this->sanitizeColor($colors['body_text'] ?? '#2C221A', '2C221A');
         $accentColor = $this->sanitizeColor($colors['accent_color'] ?? '#6A4435', '6A4435');
-        $rowBg = $this->sanitizeColor($colors['row_bg'] ?? '#F5F7DF', 'F5F7DF');
+        $rowBg = $this->sanitizeColor($colors['row_bg'] ?? '#FAF8F5', 'FAF8F5');
         $summaryColor = $this->sanitizeColor($colors['summary_color'] ?? '#443627', '443627');
 
         $tempFile = tempnam(sys_get_temp_dir(), 'xlsx_');
@@ -644,7 +686,7 @@ class SalesReportExcelExportService
             .'<fill><patternFill patternType="solid"><fgColor rgb="FF'.$rowBg.'"/></patternFill></fill>'
             // 4: Accent Background Fill (Subtle Accent Tint)
             .'<fill><patternFill patternType="solid"><fgColor rgb="FF'.$accentColor.'"/></patternFill></fill>'
-            // 5: Summary Highlight Fill (Vintage Warm Beige #EFEABB)
+            // 5: Summary Highlight Fill (Vintage Warm Beige #F4EFEA)
             // Original: .'<fill><patternFill patternType="solid"><fgColor rgb="FF'.$rowBg.'"/></patternFill></fill>'
             .'<fill><patternFill patternType="solid"><fgColor rgb="FFEFEABB"/></patternFill></fill>'
             .'</fills>'
@@ -1292,7 +1334,7 @@ class SalesReportExcelExportService
             .'<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
             .'<c:lang val="en-US"/>'
             .'<c:spPr>'
-            .'<a:solidFill><a:srgbClr val="F5F7DF"/></a:solidFill>'
+            .'<a:solidFill><a:srgbClr val="FAF8F5"/></a:solidFill>'
             .'<a:ln w="12700"><a:solidFill><a:srgbClr val="6A4435"/></a:solidFill></a:ln>'
             .'</c:spPr>'
             .'<c:chart>'

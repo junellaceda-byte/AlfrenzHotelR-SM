@@ -26,18 +26,18 @@
         
         <!-- Card 1: Pending Payments (Left Side) -->
         <div class="col-lg-6 d-flex flex-column">
-            <div class="card border rounded shadow-sm flex-grow-1 d-flex flex-column overflow-hidden billing-card-container" style="background-color: #F5F7DF; border-color: rgba(68, 54, 39, 0.25) !important;">
-                <div class="card-header border-0 d-flex justify-content-between align-items-center p-3 px-4" style="background-color: #443627; color: #ffffff;">
+            <div class="card border rounded shadow-sm flex-grow-1 d-flex flex-column overflow-hidden billing-card-container" style="background-color: #FAF8F5; border-color: rgba(68, 54, 39, 0.25) !important;">
+                <div class="card-header border-0 d-flex justify-content-between align-items-center p-3 px-4 rounded-top" style="background-color: #443627; color: #ffffff; border-top-left-radius: inherit; border-top-right-radius: inherit;">
                     <div>
                         <h5 class="card-title text-white mb-1 fs-5 fw-bold" style="color: #ffffff !important;">Pending Payments</h5>
-                        <small style="color: #F5F7DF; opacity: 0.9;">Payments that are due or not yet settled.</small>
+                        <small style="color: #FAF8F5; opacity: 0.9;">Payments that are due or not yet settled.</small>
                     </div>
                     <span class="badge bg-danger rounded-pill">{{ $pendingPayments->total() }} items</span>
                 </div>
                 
-                <div class="card-body p-3 p-lg-4 d-flex flex-column flex-grow-1 billing-table-container" style="min-height: 0; background-color: #F5F7DF;">
+                <div class="card-body p-3 p-lg-4 d-flex flex-column flex-grow-1 billing-table-container" style="min-height: 0; background-color: #FAF8F5;">
                     <!-- Added flex-grow-1 and overflow-auto so the table scrolls internally if it exceeds screen height -->
-                    <div class="table-responsive flex-grow-1 billing-table-container" style="min-height: 0; overflow-y: auto; background-color: #F5F7DF;">
+                    <div class="table-responsive flex-grow-1 billing-table-container" style="min-height: 0; overflow-y: auto; background-color: #FAF8F5;">
                         <table class="table table-bordered align-middle billing-table billing-pending-table mb-0" style="table-layout: fixed; width: 100%; min-width: {{ $minTableWidth }}px;">
                             <colgroup>
                                 <col style="width: 20%;">
@@ -49,25 +49,25 @@
                             </colgroup>
                             <thead class="sticky-top billing-table-header-vintage-brown" style="background-color: #6A4435; --bs-table-bg: #6A4435; --bs-table-color: #ffffff; color: #ffffff;">
                                 <tr>
-                                    <th>Due Date</th>
-                                    <th>Guest Name</th>
-                                    <th>Room</th>
-                                    <th class="col-total-amount text-nowrap">Total Amount</th>
-                                    <th>Status</th>     
-                                    <th class="text-center">Action</th>
+                                    <th class="text-center align-middle">Due Date</th>
+                                    <th class="text-center align-middle">Guest Name</th>
+                                    <th class="text-center align-middle">Room</th>
+                                    <th class="col-total-amount text-nowrap text-center align-middle">Total Amount</th>
+                                    <th class="text-center align-middle">Status</th>     
+                                    <th class="text-center align-middle">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($pendingPayments as $invoice)
                                 <tr style="background-color: #E7E6B9;">
-                                    <td style="background-color: #E7E6B9;">
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;">
                                         <div class="small">{{ $invoice->booking->check_out_datetime ? \App\Services\SystemFormatService::formatDate($invoice->booking->check_out_datetime) : 'N/A' }}</div>
                                         <div class="text-muted small">{{ $invoice->booking->check_out_datetime ? \App\Services\SystemFormatService::formatTime($invoice->booking->check_out_datetime) : '' }}</div>
                                     </td>
-                                    <td style="background-color: #E7E6B9;">
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;">
                                         <div>{{ $invoice->booking->guest->fname ?? 'N/A' }} {{ $invoice->booking->guest->lname ?? '' }}</div>
                                     </td>
-                                    <td style="background-color: #E7E6B9;">
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;">
                                         {{-- Original:
                                             @if(is_array($invoice->booking->booked_rooms))
                                                 {{ implode(', ', $invoice->booking->booked_rooms) }}
@@ -79,15 +79,15 @@
                                             {{ $invoice->booking?->formattedBookedRooms() ?? '' }}
                                         </div>
                                     </td>
-                                    <td class="col-total-amount text-nowrap">₱ {{ number_format($invoice->grand_total, 2) }}</td>
-                                    <td style="background-color: #E7E6B9;"><span class="badge {{ $invoice->status == 'unpaid' ? 'bg-warning text-dark' : 'bg-info' }}">{{ ucfirst($invoice->status) }}</span></td>
-                                    <td class="text-center text-nowrap" style="background-color: #E7E6B9;">
+                                    <td class="col-total-amount text-nowrap text-center align-middle">₱ {{ number_format($invoice->grand_total, 2) }}</td>
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;"><span class="badge {{ $invoice->status == 'unpaid' ? 'bg-warning text-dark' : 'bg-info' }}">{{ ucfirst($invoice->status) }}</span></td>
+                                    <td class="text-center text-nowrap align-middle" style="background-color: #E7E6B9;">
                                         <a href="{{ route('content.billing', ['edit_id' => $invoice->id]) }}" class="btn btn-sm btn-outline-primary text-nowrap px-2 btn-pay-now">Pay Now</a>
                                     </td>
                                 </tr>
                                 @empty
                                 <tr style="background-color: #E7E6B9;">
-                                    <td colspan="6" class="text-center text-muted" style="height: 180px; vertical-align: middle; background-color: #F2F6D0;">No pending payments.</td>
+                                    <td colspan="6" class="text-center text-muted" style="height: 180px; vertical-align: middle; background-color: #FAF8F5;">No pending payments.</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -96,8 +96,8 @@
                 </div>
                 
                 <!-- Footer background: Vintage Brown #443627 -->
-                <div class="card-footer border-0 d-flex justify-content-between align-items-center p-3 px-4 mt-auto flex-wrap gap-2" style="background-color: #443627; color: #F5F7DF;">
-                    <span style="font-size: 0.8rem; color: #F5F7DF;">
+                <div class="card-footer border-0 d-flex justify-content-between align-items-center p-3 px-4 mt-auto flex-wrap gap-2 rounded-bottom" style="background-color: #443627; color: #FAF8F5; border-bottom-left-radius: inherit; border-bottom-right-radius: inherit;">
+                    <span style="font-size: 0.8rem; color: #FAF8F5;">
                         Showing {{ $pendingPayments->firstItem() ?? 0 }} to {{ $pendingPayments->lastItem() ?? 0 }} of {{ $pendingPayments->total() }} result(s)
                     </span>
                     
@@ -110,18 +110,18 @@
         
         <!-- Card 2: Confirmed Payments (Right Side) -->
         <div class="col-lg-6 d-flex flex-column">
-            <div class="card border rounded shadow-sm flex-grow-1 d-flex flex-column overflow-hidden billing-card-container" style="background-color: #F5F7DF; border-color: rgba(68, 54, 39, 0.25) !important;">
-                <div class="card-header border-0 d-flex justify-content-between align-items-center p-3 px-4" style="background-color: #443627; color: #ffffff;">
+            <div class="card border rounded shadow-sm flex-grow-1 d-flex flex-column overflow-hidden billing-card-container" style="background-color: #FAF8F5; border-color: rgba(68, 54, 39, 0.25) !important;">
+                <div class="card-header border-0 d-flex justify-content-between align-items-center p-3 px-4 rounded-top" style="background-color: #443627; color: #ffffff; border-top-left-radius: inherit; border-top-right-radius: inherit;">
                     <div>
                         <h5 class="card-title text-white mb-1 fs-5 fw-bold" style="color: #ffffff !important;">Confirmed Payments</h5>
-                        <small style="color: #F5F7DF; opacity: 0.9;">Successfully processed and settled payments.</small>
+                        <small style="color: #FAF8F5; opacity: 0.9;">Successfully processed and settled payments.</small>
                     </div>
                     <span class="badge bg-success rounded-pill">{{ $confirmedPayments->total() }} items</span>
                 </div>
                 
-                <div class="card-body p-3 p-lg-4 d-flex flex-column flex-grow-1 billing-table-container" style="min-height: 0; background-color: #F5F7DF;">
+                <div class="card-body p-3 p-lg-4 d-flex flex-column flex-grow-1 billing-table-container" style="min-height: 0; background-color: #FAF8F5;">
                     <!-- Added flex-grow-1 and overflow-auto so the table scrolls internally if it exceeds screen height -->
-                    <div class="table-responsive flex-grow-1 billing-table-container" style="min-height: 0; overflow-y: auto; background-color: #F5F7DF;">
+                    <div class="table-responsive flex-grow-1 billing-table-container" style="min-height: 0; overflow-y: auto; background-color: #FAF8F5;">
                         <table class="table table-bordered align-middle billing-table billing-confirmed-table mb-0" style="table-layout: fixed; width: 100%; min-width: {{ $minTableWidth }}px;">
                             <colgroup>
                                 <col style="width: 20%;">
@@ -133,12 +133,12 @@
                             </colgroup>
                             <thead class="sticky-top billing-table-header-vintage-brown" style="background-color: #6A4435; --bs-table-bg: #6A4435; --bs-table-color: #ffffff; color: #ffffff;">
                                 <tr>
-                                    <th>Date Paid</th>
-                                    <th>Guest Name</th>
-                                    <th>Room</th>
-                                    <th class="col-total-amount text-nowrap">Total Amount</th>
-                                    <th>Status</th>
-                                    <th class="text-center">Action</th>
+                                    <th class="text-center align-middle">Date Paid</th>
+                                    <th class="text-center align-middle">Guest Name</th>
+                                    <th class="text-center align-middle">Room</th>
+                                    <th class="col-total-amount text-nowrap text-center align-middle">Total Amount</th>
+                                    <th class="text-center align-middle">Status</th>
+                                    <th class="text-center align-middle">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -182,14 +182,14 @@
                                     }
                                 @endphp
                                 <tr style="background-color: #E7E6B9;">
-                                    <td style="background-color: #E7E6B9;">
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;">
                                         <div class="small">{{ \App\Services\SystemFormatService::formatDate($invoice->updated_at) }}</div>
                                         <div class="text-muted small">{{ \App\Services\SystemFormatService::formatTime($invoice->updated_at) }}</div>
                                     </td>
-                                    <td style="background-color: #E7E6B9;">
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;">
                                         <div>{{ $invoice->booking->guest->fname ?? 'N/A' }} {{ $invoice->booking->guest->lname ?? '' }}</div>
                                     </td>
-                                    <td style="background-color: #E7E6B9;">
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;">
                                         {{-- Original:
                                             @if(is_array($invoice->booking->booked_rooms))
                                                 {{ implode(', ', $invoice->booking->booked_rooms) }}
@@ -201,9 +201,9 @@
                                             {{ $invoice->booking?->formattedBookedRooms() ?? '' }}
                                         </div>
                                     </td>
-                                    <td class="col-total-amount text-nowrap">₱ {{ number_format($invoice->grand_total, 2) }}</td>
-                                    <td style="background-color: #E7E6B9;"><span class="badge bg-success">Paid</span></td>
-                                    <td class="text-center text-nowrap" style="background-color: #E7E6B9;">
+                                    <td class="col-total-amount text-nowrap text-center align-middle">₱ {{ number_format($invoice->grand_total, 2) }}</td>
+                                    <td class="text-center align-middle" style="background-color: #E7E6B9;"><span class="badge bg-success">Paid</span></td>
+                                    <td class="text-center text-nowrap align-middle" style="background-color: #E7E6B9;">
                                         {{-- Original data-rooms: data-rooms="@if(is_array($invoice->booking->booked_rooms)) Room {{ implode(', ', $invoice->booking->booked_rooms) }} @else Room {{ $invoice->booking->booked_rooms }} @endif" --}}
                                         <button type="button" class="btn btn-sm btn-outline-secondary btn-view-payment"
                                             data-guest="{{ trim(($invoice->booking->guest->fname ?? 'N/A') . ' ' . ($invoice->booking->guest->lname ?? '')) }}"
@@ -225,8 +225,8 @@
                                     </td>
                                 </tr>
                                 @empty
-                                <tr style="background-color: #F2F6D0;">
-                                    <td colspan="6" class="text-center text-muted" style="height: 180px; vertical-align: middle; background-color: #F2F6D0;">No confirmed payments yet.</td>
+                                <tr style="background-color: #FAF8F5;">
+                                    <td colspan="6" class="text-center text-muted" style="height: 180px; vertical-align: middle; background-color: #FAF8F5;">No confirmed payments yet.</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -235,8 +235,8 @@
                 </div>
                 
                 <!-- Footer background: Vintage Brown #443627 -->
-                <div class="card-footer border-0 d-flex justify-content-between align-items-center p-3 px-4 mt-auto flex-wrap gap-2" style="background-color: #443627; color: #F5F7DF;">
-                    <span style="font-size: 0.8rem; color: #F5F7DF;">
+                <div class="card-footer border-0 d-flex justify-content-between align-items-center p-3 px-4 mt-auto flex-wrap gap-2 rounded-bottom" style="background-color: #443627; color: #FAF8F5; border-bottom-left-radius: inherit; border-bottom-right-radius: inherit;">
+                    <span style="font-size: 0.8rem; color: #FAF8F5;">
                         Showing {{ $confirmedPayments->firstItem() ?? 0 }} to {{ $confirmedPayments->lastItem() ?? 0 }} of {{ $confirmedPayments->total() }} result(s)
                     </span>
                     

@@ -67,7 +67,7 @@ class ReceptionistTableVintageBrownHeaderFooterTest extends TestCase
 
         // Check Table Footer (card-footer) is styled with Vintage Brown #443627 and Beige text
         $response->assertSee('card-footer', false);
-        $response->assertSee('style="background-color: #443627; color: #F5F7DF;"', false);
+        $response->assertSee('style="background-color: #443627; color: #FAF8F5;"', false);
     }
 
     public function test_booking_history_table_header_and_footer_are_vintage_brown(): void
@@ -118,6 +118,6 @@ class ReceptionistTableVintageBrownHeaderFooterTest extends TestCase
         $response->assertSee('<thead style="background-color: #443627;', false);
 
         // Check Table Footer (card-footer) is styled with Vintage Brown #443627 and Beige text
-        $response->assertSee('style="background-color: #443627; color: #F5F7DF;"', false);
+        $response->assertSee('style="background-color: #443627; color: #FAF8F5;"', false);
     }
 }

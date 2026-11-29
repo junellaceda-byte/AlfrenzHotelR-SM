@@ -21,15 +21,15 @@ class AdminColorCustomizationTest extends TestCase
     }
 
     /**
-     * Test Global Body Background Beige #F5F7DF in Administrator Layout.
+     * Test Global Body Background Beige #FAF8F5 in Administrator Layout.
      */
     public function test_admin_dashboard_has_beige_body_and_content_background(): void
     {
         $response = $this->get('/admindashboard');
         $response->assertOk();
 
-        // Body and main have background-color: #F5F7DF
-        $response->assertSee('style="background-color: #F5F7DF;', false);
+        // Body and main have background-color: #FAF8F5
+        $response->assertSee('style="background-color: #FAF8F5;', false);
     }
 
     /**
@@ -47,18 +47,18 @@ class AdminColorCustomizationTest extends TestCase
     }
 
     /**
-     * Test Overview Booking Stay Type and Revenue Statistics containers have Beige #F5F7DF.
+     * Test Overview Booking Stay Type and Revenue Statistics containers have Beige #FAF8F5.
      */
     public function test_overview_booking_stay_type_and_revenue_statistics_containers_are_beige(): void
     {
         $response = $this->get('/admindashboard?section=overview');
         $response->assertOk();
 
-        // Revenue Statistics container has Beige #F5F7DF
+        // Revenue Statistics container has Beige #FAF8F5
         $response->assertSee('Revenue Statistics');
-        // Booking Stay Type container has Beige #F5F7DF
+        // Booking Stay Type container has Beige #FAF8F5
         $response->assertSee('Booking Stay Type');
-        $response->assertSee('style="background-color: #F5F7DF;"', false);
+        $response->assertSee('style="background-color: #FAF8F5;"', false);
     }
 
     /**
@@ -71,14 +71,14 @@ class AdminColorCustomizationTest extends TestCase
 
         // Header: #443627
         $response->assertSee('background-color: #443627', false);
-        // Body: #F5F7DF
-        $response->assertSee('background-color: #F5F7DF', false);
+        // Body: #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
         $response->assertSee('NOTIFICATIONS');
         $response->assertSee('adminNotificationsModal');
     }
 
     /**
-     * Test Sales Reports Filter container has Vintage Brown #443627, and charts have Beige #F5F7DF.
+     * Test Sales Reports Filter container has Vintage Brown #443627, and charts have Beige #FAF8F5.
      */
     public function test_sales_reports_containers_colors(): void
     {
@@ -89,24 +89,24 @@ class AdminColorCustomizationTest extends TestCase
         $response->assertSee('sales-reports-filter-bar', false);
         $response->assertSee('background-color: #443627', false);
         $response->assertSee('Sales Reports Filter');
-        $response->assertSee('#F5F7DF', false);
+        $response->assertSee('#FAF8F5', false);
 
-        // 2. Occupancy & Revenue Trend Container: Beige #F5F7DF
+        // 2. Occupancy & Revenue Trend Container: Beige #FAF8F5
         $response->assertSee('Occupancy & Revenue Trend', false);
 
-        // 3. Monthly Target Progress Container: Beige #F5F7DF
+        // 3. Monthly Target Progress Container: Beige #FAF8F5
         $response->assertSee('Monthly Target Progress');
 
-        // 4. Revenue Breakdown: Beige #F5F7DF
+        // 4. Revenue Breakdown: Beige #FAF8F5
         $response->assertSee('Revenue Breakdown: Room Rates vs Extra Charges');
 
-        // 5. Amenities Comparison: outer container #EFEABB
+        // 5. Amenities Comparison: outer container #F4EFEA
         $response->assertSee('Amenities Comparison');
-        $response->assertSee('background-color: #EFEABB', false);
+        $response->assertSee('background-color: #F4EFEA', false);
     }
 
     /**
-     * Test Amenities Section has Beige #F5F7DF container, data rows, and Vintage Brown #443627 table header.
+     * Test Amenities Section has Beige #FAF8F5 container, data rows, and Vintage Brown #443627 table header.
      */
     public function test_amenities_section_container_and_table_header_colors(): void
     {
@@ -120,8 +120,8 @@ class AdminColorCustomizationTest extends TestCase
         $response = $this->get('/admindashboard?section=amenity');
         $response->assertOk();
 
-        // Amenities container: #F5F7DF
-        $response->assertSee('background-color: #F5F7DF', false);
+        // Amenities container: #FAF8F5
+        $response->assertSee('background-color: #FAF8F5', false);
 
         // Table Header: #443627
         $response->assertSee('background-color: #443627', false);
@@ -131,29 +131,29 @@ class AdminColorCustomizationTest extends TestCase
         $response->assertSee('Status');
         $response->assertSee('Actions');
 
-        // Data rows have Beige #F5F7DF background
+        // Data rows have Beige #FAF8F5 background
         $response->assertSee('amenity-row', false);
-        $response->assertSee('style="background-color: #F5F7DF;"', false);
+        $response->assertSee('style="background-color: #FAF8F5;"', false);
     }
 
     /**
-     * Test Administrator Topbar has #AEAC78 color and proper contrast.
+     * Test Administrator Topbar uses Vintage Brown #6A4435 with Beige #FAF8F5 greeting and proper contrast.
      */
     public function test_admin_topbar_has_aeac78_color_and_proper_contrast(): void
     {
         $response = $this->get('/admindashboard');
         $response->assertOk();
 
-        // Topbar header container: #AEAC78
-        $response->assertSee('background-color: #AEAC78 !important;', false);
+        // Topbar header container: Vintage Brown #6A4435
+        $response->assertSee('background-color: #6A4435 !important;', false);
 
-        // Greeting has #443627 for high contrast against #AEAC78
-        $response->assertSee('color: #443627 !important;', false);
+        // Greeting has Beige #FAF8F5 for high contrast against #6A4435
+        $response->assertSee('color: #FAF8F5 !important;', false);
 
-        // Date & Time boxes have #443627 background and #F5F7DF text
-        $response->assertSee('background-color: #443627; border: 1px solid #443627; color: #F5F7DF;', false);
+        // Date & Time boxes have #443627 background and #FAF8F5 text
+        $response->assertSee('background-color: #443627; border: 1px solid #443627; color: #FAF8F5;', false);
 
-        // Admin avatar has #443627 background and #F5F7DF text
+        // Admin avatar present
         $response->assertSee('title="Administrator"', false);
     }
 
@@ -183,6 +183,6 @@ class AdminColorCustomizationTest extends TestCase
         $response->assertSee('id="logoutConfirmModal"', false);
         $response->assertSee('Confirm Logout');
         $response->assertSee('background-color: #443627', false);
-        $response->assertSee('background-color: #F5F7DF', false);
+        $response->assertSee('background-color: #FAF8F5', false);
     }
 }

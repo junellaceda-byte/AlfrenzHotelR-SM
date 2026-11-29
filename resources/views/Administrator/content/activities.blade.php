@@ -1,13 +1,13 @@
 <!-- Section 2: Activity Logs Content -->
 <style>
     #activityLogsPagination .page-item.active .page-link {
-        background-color: #F5F7DF !important;
-        border-color: #F5F7DF !important;
+        background-color: #FAF8F5 !important;
+        border-color: #FAF8F5 !important;
         color: #443627 !important;
         font-weight: 700;
     }
     #activityLogsPagination .page-link {
-        color: #F5F7DF;
+        color: #FAF8F5;
         background-color: rgba(245, 247, 223, 0.15);
         border-color: rgba(245, 247, 223, 0.3);
     }
@@ -194,6 +194,12 @@
         }
     }
 
+    @media (max-width: 379.98px) {
+        .activity-user-avatar {
+            display: none !important;
+        }
+    }
+
     .btn-view-activity-details {
         width: 32px;
         height: 32px;
@@ -211,22 +217,22 @@
     .btn-view-activity-details:hover,
     .btn-view-activity-details:focus {
         background-color: #443627;
-        color: #F5F7DF;
+        color: #FAF8F5;
         border-color: #443627;
     }
 </style>
 
 <!-- Activity Logs Box Container -->
-<div class="card border rounded overflow-hidden shadow-sm" style="background-color: #F5F7DF;">
+<div class="card border rounded overflow-hidden shadow-sm" style="background-color: #FAF8F5;">
 
     <!-- Name Header with Bottom Border -->
-    <div class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 text-white" style="background-color: #443627;">
+    <div class="p-3 p-sm-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2 text-white" style="background-color: #443627;">
         <div>
             <h5 class="fw-bold m-0 text-white">System Activity Logs</h5>
             <small class="text-white-50">Automatically recorded activities performed by Receptionist accounts and system events</small>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <span class="badge rounded-pill px-3 py-2 fw-semibold border" style="background-color: rgba(245, 247, 223, 0.15); color: #F5F7DF; border-color: rgba(245, 247, 223, 0.3) !important;" id="activityLogsCountBadge">
+            <span class="badge rounded-pill px-3 py-2 fw-semibold border" style="background-color: rgba(245, 247, 223, 0.15); color: #FAF8F5; border-color: rgba(245, 247, 223, 0.3) !important;" id="activityLogsCountBadge">
                 {{ isset($activityLogs) ? $activityLogs->total() : 0 }} records
             </span>
             <button type="button" class="btn btn-sm btn-outline-light" id="activityRefreshBtn" title="Refresh activities">
@@ -323,16 +329,16 @@
 
     <!-- Space for the actual logs to populate below the filters -->
     <div class="p-2 p-md-4 pt-0">
-        <div class="table-responsive border rounded" style="background-color: #F5F7DF;">
-            <table class="table table-hover align-middle mb-0" id="activityLogsTable" style="background-color: #F5F7DF;">
+        <div class="table-responsive border rounded" style="background-color: #FAF8F5;">
+            <table class="table table-hover align-middle mb-0" id="activityLogsTable" style="background-color: #FAF8F5;">
                 <thead class="border-bottom" style="background-color: #443627; color: #ffffff;">
                     <tr>
-                        <th class="py-3 px-3 fw-bold text-white small text-uppercase activity-col-type" style="width: 14%; background-color: #443627; color: #ffffff;">Type</th>
-                        <th class="py-3 px-3 fw-bold text-white small text-uppercase activity-col-user" style="width: 21%; background-color: #443627; color: #ffffff;">Responsible User</th>
-                        <th class="py-3 px-3 fw-bold text-white small text-uppercase d-none d-md-table-cell" style="width: 30%; background-color: #443627; color: #ffffff;">Activity Details</th>
-                        <th class="py-3 px-3 fw-bold text-white small text-uppercase d-none d-md-table-cell" style="width: 15%; background-color: #443627; color: #ffffff;">Financials / Method</th>
-                        <th class="py-3 px-3 fw-bold text-white small text-uppercase text-end text-white activity-col-datetime" style="width: 15%; background-color: #443627; color: #ffffff;">Date &amp; Time</th>
-                        <th class="py-3 px-2 fw-bold text-white small text-uppercase text-center activity-col-action" style="width: 5%; background-color: #443627; color: #ffffff;">
+                        <th class="py-3 px-3 fw-bold text-white small text-uppercase text-center align-middle activity-col-type" style="width: 14%; background-color: #443627; color: #ffffff;">Type</th>
+                        <th class="py-3 px-3 fw-bold text-white small text-uppercase text-center align-middle activity-col-user" style="width: 21%; background-color: #443627; color: #ffffff;">Responsible User</th>
+                        <th class="py-3 px-3 fw-bold text-white small text-uppercase text-center align-middle d-none d-md-table-cell" style="width: 30%; background-color: #443627; color: #ffffff;">Activity Details</th>
+                        <th class="py-3 px-3 fw-bold text-white small text-uppercase text-center align-middle d-none d-md-table-cell" style="width: 15%; background-color: #443627; color: #ffffff;">Financials / Method</th>
+                        <th class="py-3 px-3 fw-bold text-white small text-uppercase text-center align-middle text-white activity-col-datetime" style="width: 15%; background-color: #443627; color: #ffffff;">Date &amp; Time</th>
+                        <th class="py-3 px-2 fw-bold text-white small text-uppercase text-center align-middle activity-col-action" style="width: 5%; background-color: #443627; color: #ffffff;">
                             <span class="visually-hidden">Details</span>
                         </th>
                     </tr>
@@ -369,7 +375,7 @@
                         @endphp
                         <tr class="activity-row" data-id="{{ $log->id }}" data-type="{{ $log->activity_type }}">
                             <!-- Column 1: Type -->
-                            <td class="py-3 px-3 activity-col-type">
+                            <td class="py-3 px-3 text-center align-middle activity-col-type">
                                 <span class="badge {{ $badge['class'] }} px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 0.78rem;">
                                     {{ $badge['label'] }}
                                 </span>
@@ -379,26 +385,26 @@
                             </td>
 
                             <!-- Column 2: Responsible User (Receptionist or System Generated) -->
-                            <td class="py-3 px-3 activity-col-user">
+                            <td class="py-3 px-3 text-center align-middle activity-col-user">
                                 @if($isSystem)
-                                    <div class="d-flex align-items-center gap-2">
+                                    <div class="d-inline-flex align-items-center justify-content-center gap-2 text-center" style="max-width: 100%;">
                                         <div class="activity-user-avatar bg-warning bg-opacity-25 text-warning-emphasis" style="font-size: 0.85rem;">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                                                 <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>
                                                 <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1-.52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/>
                                             </svg>
                                         </div>
-                                        <div class="activity-user-info">
+                                        <div class="activity-user-info text-center">
                                             <span class="fw-bold text-dark activity-user-name">System Generated</span>
                                             <div class="text-muted small activity-user-meta" style="font-size: 0.75rem;">Automated Check</div>
                                         </div>
                                     </div>
                                 @else
-                                    <div class="d-flex align-items-center gap-2">
+                                    <div class="d-inline-flex align-items-center justify-content-center gap-2 text-center" style="max-width: 100%;">
                                         <div class="activity-user-avatar text-white fw-bold" style="background-color: #6A4435; font-size: 0.85rem;">
                                             {{ strtoupper(substr($log->staff->first_name ?? 'R', 0, 1)) }}
                                         </div>
-                                        <div class="activity-user-info">
+                                        <div class="activity-user-info text-center">
                                             <span class="fw-bold text-dark activity-user-name">{{ $log->actor_name }}</span>
                                             <div class="text-muted small activity-user-meta" style="font-size: 0.75rem;">
                                                 <span class="badge bg-light text-secondary border d-none d-md-inline-block">Receptionist #{{ $log->staff_id }}</span>
@@ -410,7 +416,7 @@
                             </td>
 
                             <!-- Column 3: Activity & Subject Details (Hidden on Mobile) -->
-                            <td class="py-3 px-3 d-none d-md-table-cell">
+                            <td class="py-3 px-3 text-center align-middle d-none d-md-table-cell">
                                 @if($log->activity_type === 'login')
                                     <div class="fw-semibold text-dark">Receptionist Login Session</div>
                                     <div class="text-muted small">
@@ -449,7 +455,7 @@
                             </td>
 
                             <!-- Column 4: Financials / Method (Hidden on Mobile) -->
-                            <td class="py-3 px-3 d-none d-md-table-cell">
+                            <td class="py-3 px-3 text-center align-middle d-none d-md-table-cell">
                                 @if($log->activity_type === 'login')
                                     <span class="text-muted small">&mdash;</span>
                                 @elseif($log->amount !== null && (float) $log->amount > 0)
@@ -472,13 +478,13 @@
                             </td>
 
                             <!-- Column 5: Date & Time -->
-                            <td class="py-3 px-3 text-end text-nowrap activity-col-datetime">
+                            <td class="py-3 px-3 text-center align-middle text-nowrap activity-col-datetime">
                                 <div class="fw-bold text-dark small">{{ $log->formatted_date }}</div>
                                 <div class="text-muted small" style="font-size: 0.75rem;">{{ $log->formatted_time }}</div>
                             </td>
 
                             <!-- Column 6: View Details Eye Icon -->
-                            <td class="py-3 px-2 text-center activity-col-action">
+                            <td class="py-3 px-2 text-center align-middle activity-col-action">
                                 <button type="button" class="btn btn-sm btn-view-activity-details" data-id="{{ $log->id }}" title="View Details" aria-label="View activity details">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                                         <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
@@ -506,8 +512,8 @@
         </div>
 
         <!-- Pagination Controls -->
-        <div class="card-footer border-top d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 p-3 rounded" id="activityLogsPagination" style="background-color: #443627; color: #F5F7DF;">
-            <div class="small" id="activityLogsPaginationInfo" style="color: #F5F7DF;">
+        <div class="card-footer border-top d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 p-3 rounded" id="activityLogsPagination" style="background-color: #443627; color: #FAF8F5;">
+            <div class="small" id="activityLogsPaginationInfo" style="color: #FAF8F5;">
                 @if(isset($activityLogs) && $activityLogs->total() > 0)
                     Showing {{ $activityLogs->firstItem() }} to {{ $activityLogs->lastItem() }} of {{ $activityLogs->total() }} entries
                 @endif
@@ -923,25 +929,25 @@
                 // User Column
                 var userHtml = '';
                 if (log.is_system) {
-                    userHtml = '<div class="d-flex align-items-center gap-2">' +
+                    userHtml = '<div class="d-inline-flex align-items-center justify-content-center gap-2 text-center" style="max-width: 100%;">' +
                         '<div class="activity-user-avatar bg-warning bg-opacity-25 text-warning-emphasis" style="font-size: 0.85rem;">' +
                             '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">' +
                                 '<path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/>' +
                                 '<path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/>' +
                             '</svg>' +
                         '</div>' +
-                        '<div class="activity-user-info">' +
+                        '<div class="activity-user-info text-center">' +
                             '<span class="fw-bold text-dark activity-user-name">System Generated</span>' +
                             '<div class="text-muted small activity-user-meta" style="font-size: 0.75rem;">Automated Check</div>' +
                         '</div>' +
                     '</div>';
                 } else {
                     var initial = (log.actor_name || 'R').charAt(0).toUpperCase();
-                    userHtml = '<div class="d-flex align-items-center gap-2">' +
+                    userHtml = '<div class="d-inline-flex align-items-center justify-content-center gap-2 text-center" style="max-width: 100%;">' +
                         '<div class="activity-user-avatar text-white fw-bold" style="background-color: #6A4435; font-size: 0.85rem;">' +
                             escapeHtml(initial) +
                         '</div>' +
-                        '<div class="activity-user-info">' +
+                        '<div class="activity-user-info text-center">' +
                             '<span class="fw-bold text-dark activity-user-name">' + escapeHtml(log.actor_name || 'Receptionist') + '</span>' +
                             '<div class="text-muted small activity-user-meta" style="font-size: 0.75rem;">' +
                                 '<span class="badge bg-light text-secondary border d-none d-md-inline-block">Receptionist #' + escapeHtml(log.staff_id || '') + '</span>' +
@@ -996,18 +1002,18 @@
                 '</button>';
 
                 html += '<tr class="activity-row" data-id="' + escapeHtml(log.id) + '" data-type="' + escapeHtml(log.activity_type) + '">' +
-                    '<td class="py-3 px-3 activity-col-type">' +
+                    '<td class="py-3 px-3 text-center align-middle activity-col-type">' +
                         '<span class="badge ' + badgeClass + ' px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 0.78rem;">' + escapeHtml(badgeLabel) + '</span>' +
                         '<div class="text-muted small mt-1 text-capitalize" style="font-size: 0.75rem;">' + escapeHtml(actionLabel) + '</div>' +
                     '</td>' +
-                    '<td class="py-3 px-3 activity-col-user">' + userHtml + '</td>' +
-                    '<td class="py-3 px-3 d-none d-md-table-cell">' + detailsHtml + '</td>' +
-                    '<td class="py-3 px-3 d-none d-md-table-cell">' + finHtml + '</td>' +
-                    '<td class="py-3 px-3 text-end text-nowrap activity-col-datetime">' +
+                    '<td class="py-3 px-3 text-center align-middle activity-col-user">' + userHtml + '</td>' +
+                    '<td class="py-3 px-3 text-center align-middle d-none d-md-table-cell">' + detailsHtml + '</td>' +
+                    '<td class="py-3 px-3 text-center align-middle d-none d-md-table-cell">' + finHtml + '</td>' +
+                    '<td class="py-3 px-3 text-center align-middle text-nowrap activity-col-datetime">' +
                         '<div class="fw-bold text-dark small">' + escapeHtml(log.formatted_date) + '</div>' +
                         '<div class="text-muted small" style="font-size: 0.75rem;">' + escapeHtml(log.formatted_time) + '</div>' +
                     '</td>' +
-                    '<td class="py-3 px-2 text-center activity-col-action">' + eyeBtnHtml + '</td>' +
+                    '<td class="py-3 px-2 text-center align-middle activity-col-action">' + eyeBtnHtml + '</td>' +
                 '</tr>';
             });
 

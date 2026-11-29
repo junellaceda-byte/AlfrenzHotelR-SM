@@ -62,15 +62,15 @@
                     </colgroup>
                     <thead style="background-color: #6A4435; color: #ffffff;">
                         <tr style="background-color: #6A4435; color: #ffffff;">
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Booking</th>
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Guest Name</th>
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Last Name</th>
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Rooms</th>
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Check-in</th>
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Check-out</th>
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Total</th>
-                            <th class="py-3 px-3 text-white border-0" style="background-color: #6A4435; color: #ffffff;">Status</th>
-                            <th class="py-3 px-3 text-center text-white border-0" style="background-color: #6A4435; color: #ffffff;">Actions</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Booking</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Guest Name</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Last Name</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Rooms</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Check-in</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Check-out</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Total</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Status</th>
+                            <th class="py-3 px-3 text-center align-middle text-white border-0" style="background-color: #6A4435; color: #ffffff;">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -118,15 +118,15 @@
                                     ])->values()->all(),
                                 ];
                             @endphp
-                            <tr style="background-color: #F2F6D0;">
-                                <td class="px-3 fw-semibold" style="background-color: #F2F6D0;">{{ $details['no'] }}</td>
-                                <td class="px-3" style="background-color: #F2F6D0;">{{ $guestName }}</td>
-                                <td class="px-3" style="background-color: #F2F6D0;">{{ $lastName }}</td>
-                                <td class="px-3" style="background-color: #F2F6D0;">{{ $rooms }}</td>
-                                <td class="px-3" style="background-color: #F2F6D0;">{{ $details['checkin'] }}</td>
-                                <td class="px-3" style="background-color: #F2F6D0;">{{ $details['checkout'] }}</td>
-                                <td class="px-3" style="background-color: #F2F6D0;">{{ $details['total'] }}</td>
-                                <td class="px-3" style="background-color: #F2F6D0;">
+                            <tr style="background-color: #FAF8F5;">
+                                <td class="px-3 text-center align-middle fw-semibold" style="background-color: #FAF8F5;">{{ $details['no'] }}</td>
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">{{ $guestName }}</td>
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">{{ $lastName }}</td>
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">{{ $rooms }}</td>
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">{{ $details['checkin'] }}</td>
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">{{ $details['checkout'] }}</td>
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">{{ $details['total'] }}</td>
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">
                                     @if($cancelled)
                                         <span class="badge border border-danger text-danger bg-white">{{ $statusText }}</span>
                                     @elseif($statusText === 'Completed')
@@ -137,7 +137,7 @@
                                         <span class="text-black fw-bold">{{ $statusText }}</span>
                                     @endif
                                 </td>
-                                <td class="px-3 text-center" style="background-color: #F2F6D0;">
+                                <td class="px-3 text-center align-middle" style="background-color: #FAF8F5;">
                                     <div class="d-flex align-items-center justify-content-center gap-1">
                                         <!-- View: eye icon -->
                                         <button type="button" class="btn btn-sm btn-outline-secondary btn-view-booking" title="View details"
@@ -146,29 +146,29 @@
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/></svg>
                                         </button>
                                         @if($statusText !== 'Completed')
-                                            <!-- Add Extra Hours: plus icon -->
+                                            <!-- Add Extra Hours: add-time icon -->
                                             <button type="button" class="btn btn-sm btn-brown btn-add-extra-hours" title="Add extra hours"
                                                     data-bs-toggle="modal" data-bs-target="#addExtraHoursModal"
                                                     data-action="{{ route('booking.addExtraHours', $booking->id) }}"
                                                     data-guest="{{ $details['no'] }} - {{ trim($guestName . ' ' . ($lastName === '-' ? '' : $lastName)) }}"
                                                     @if($paid || $cancelled) disabled @endif>
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg>
+                                                <img src="{{ asset('icons/add-time.svg') }}" alt="Add extra hours" width="16" height="16" style="filter: brightness(0) invert(1); vertical-align: middle; pointer-events: none;">
                                             </button>
                                         @endif
                                     </div>
                                 </td>
                             </tr>
                         @empty
-                            <tr style="background-color: #F2F6D0;">
-                                <td colspan="9" class="text-center py-4 text-muted" style="height: 180px; vertical-align: middle; background-color: #F2F6D0;">No bookings found</td>
+                            <tr style="background-color: #FAF8F5;">
+                                <td colspan="9" class="text-center py-4 text-muted" style="height: 180px; vertical-align: middle; background-color: #FAF8F5;">No bookings found</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
-        <div class="card-footer d-flex justify-content-between align-items-center py-3 flex-wrap gap-2 border-0" style="background-color: #6A4435; color: #F5F7DF;">
-            <span class="small" style="color: #F5F7DF;">
+        <div class="card-footer d-flex justify-content-between align-items-center py-3 flex-wrap gap-2 border-0" style="background-color: #6A4435; color: #FAF8F5;">
+            <span class="small" style="color: #FAF8F5;">
                 @if($bookings->total() > 0)
                     Showing {{ $bookings->firstItem() }} to {{ $bookings->lastItem() }} of {{ $bookings->total() }} booking(s)
                 @else
@@ -208,13 +208,13 @@
 
                 <h6 class="fw-bold">Room charges</h6>
                 <table class="table table-sm mb-3">
-                    <thead class="table-light"><tr><th>Item</th><th>Qty</th><th class="text-end">Amount</th></tr></thead>
+                    <thead class="table-light"><tr class="text-center align-middle"><th class="text-center align-middle">Item</th><th class="text-center align-middle">Qty</th><th class="text-center align-middle">Amount</th></tr></thead>
                     <tbody id="vb_room_rows"></tbody>
                 </table>
 
                 <h6 class="fw-bold">Amenities added</h6>
                 <table class="table table-sm mb-3">
-                    <thead class="table-light"><tr><th>Item</th><th>Qty</th><th class="text-end">Amount</th></tr></thead>
+                    <thead class="table-light"><tr class="text-center align-middle"><th class="text-center align-middle">Item</th><th class="text-center align-middle">Qty</th><th class="text-center align-middle">Amount</th></tr></thead>
                     <tbody id="vb_amenity_rows"></tbody>
                 </table>
 
@@ -314,7 +314,7 @@
                 var tr = document.createElement('tr');
                 var td = document.createElement('td');
                 td.colSpan = 3;
-                td.className = 'text-muted';
+                td.className = 'text-center align-middle text-muted';
                 td.textContent = emptyText;
                 tr.appendChild(td);
                 tbody.appendChild(tr);
@@ -325,7 +325,7 @@
                 [row.description, row.qty, row.amount].forEach(function (value, i) {
                     var td = document.createElement('td');
                     td.textContent = value;
-                    if (i === 2) { td.className = 'text-end'; }
+                    td.className = 'text-center align-middle';
                     tr.appendChild(td);
                 });
                 tbody.appendChild(tr);
@@ -452,8 +452,8 @@
     }
     .booking-history-table tbody tr,
     .booking-history-table tbody td {
-        background-color: #F2F6D0 !important;
-        --bs-table-bg: #F2F6D0 !important;
+        background-color: #FAF8F5 !important;
+        --bs-table-bg: #FAF8F5 !important;
     }
     .booking-history-table.table-hover > tbody > tr:hover > * {
         background-color: #E7EBC4 !important;
